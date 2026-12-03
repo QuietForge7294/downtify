@@ -1,21 +1,22 @@
-"""SQLite cache of per-file library display metadata (title/artist/album)."""
+"""SQLite/PostgreSQL cache of per-file library display metadata."""
 
 from __future__ import annotations
 
-import sqlite3
+import json
 import stat
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
+from .db.config import Dialect
+from .db.core import Connection, Database, as_database
 from .library_cache_keys import (
     file_content_key,
     file_content_key_from_name_and_size,
 )
 from .library_metadata import library_entry_for_file
 from .library_paths import locate_library_file
-from .sqlite_utils import connect_sqlite
 
 _TAG_READ_THREADS = 8
 
@@ -23,7 +24,13 @@ _TAG_READ_THREADS = 8
 #: cached by an older version are treated as stale and re-read once.
 #: 4: the audio format (codec, bitrate, sample rate, channels).
 #: 5: genre (from tags, or iTunes when Sync cannot write the file).
-META_VERSION = 5
+#: 6: the explicit mark.
+#: 7: every credited artist (``artists``, from the ARTISTS tag), with an
+#: act split into its members read as its album artist
+#: (``library_metadata.split_artists``), and the compilation flag.
+#: 8: the full release date from audio tags.
+#: 9: the ISRC (downtify.isrc), which songs are matched by first.
+META_VERSION = 9
 
 #: Columns added after the table was first created, with their SQL type.
 _ADDED_COLUMNS = {
@@ -32,6 +39,7 @@ _ADDED_COLUMNS = {
     'album_artist': "TEXT NOT NULL DEFAULT ''",
     'track_number': 'INTEGER NOT NULL DEFAULT 0',
     'year': "TEXT NOT NULL DEFAULT ''",
+    'release_date': "TEXT NOT NULL DEFAULT ''",
     'duration': 'REAL NOT NULL DEFAULT 0',
     'meta_version': 'INTEGER NOT NULL DEFAULT 1',
     'codec': "TEXT NOT NULL DEFAULT ''",
@@ -39,13 +47,40 @@ _ADDED_COLUMNS = {
     'sample_rate': 'INTEGER NOT NULL DEFAULT 0',
     'channels': 'INTEGER NOT NULL DEFAULT 0',
     'genre': "TEXT NOT NULL DEFAULT ''",
+    'explicit': 'INTEGER NOT NULL DEFAULT 0',
+    'artists': "TEXT NOT NULL DEFAULT '[]'",
+    'compilation': 'INTEGER NOT NULL DEFAULT 0',
+    'isrc': "TEXT NOT NULL DEFAULT ''",
 }
 
 _ROW_COLUMNS = (
     'content_key, filename, file_mtime_ns, file_size, title, artist, '
     'album, has_cover, cover_px, album_artist, track_number, year, '
+    'release_date, '
     'duration, meta_version, codec, bitrate, sample_rate, channels, '
-    'genre'
+    'genre, explicit, artists, compilation, isrc'
+)
+
+#: Columns written by the SQLite-only legacy table rebuild.
+_LEGACY_COLUMNS = (
+    'content_key',
+    'filename',
+    'title',
+    'artist',
+    'album',
+    'file_mtime_ns',
+    'file_size',
+    'cached_at',
+)
+_LEGACY_INSERT = (
+    f'INSERT INTO library_metadata_new ({", ".join(_LEGACY_COLUMNS)}) '
+    f'VALUES ({", ".join("?" * len(_LEGACY_COLUMNS))}) '
+    'ON CONFLICT (content_key) DO UPDATE SET '
+    + ', '.join(
+        f'{column} = excluded.{column}'
+        for column in _LEGACY_COLUMNS
+        if column != 'content_key'
+    )
 )
 
 
@@ -69,25 +104,30 @@ def _chunked(values: list[str], size: int):
             yield chunk
 
 
-def _row_entry(
-    stored: str, row: sqlite3.Row, item: dict[str, Any]
-) -> dict[str, Any]:
+def _row_entry(stored: str, row: Any, item: dict[str, Any]) -> dict[str, Any]:
     """A ``/tracks`` row from a fresh cache row plus the file's stat."""
 
     return {
         'file': stored,
         'title': str(row['title'] or ''),
         'artist': str(row['artist'] or ''),
+        'artists': _artists_from_json(row['artists']),
         'album': str(row['album'] or ''),
         'album_artist': str(row['album_artist'] or ''),
         'track_number': int(row['track_number'] or 0),
         'year': str(row['year'] or ''),
+        'release_date': str(row['release_date'] or ''),
         'duration': float(row['duration'] or 0.0),
         'codec': str(row['codec'] or ''),
         'bitrate': int(row['bitrate'] or 0),
         'sample_rate': int(row['sample_rate'] or 0),
         'channels': int(row['channels'] or 0),
         'genre': str(row['genre'] or '') if 'genre' in row.keys() else '',
+        'explicit': bool(int(row['explicit'] or 0))
+        if 'explicit' in row.keys()
+        else False,
+        'compilation': bool(int(row['compilation'] or 0)),
+        'isrc': str(row['isrc'] or '') if 'isrc' in row.keys() else '',
         'has_cover': bool(int(row['has_cover'] or 0)),
         'cover_px': int(row['cover_px'] or 0),
         'added': int(item['mtime_ns']) // 1_000_000_000,
@@ -95,17 +135,34 @@ def _row_entry(
     }
 
 
+def _artists_from_json(raw: Any) -> list[str]:
+    try:
+        value = json.loads(raw or '[]')
+    except (TypeError, ValueError):
+        return []
+    if not isinstance(value, list):
+        return []
+    return [str(name) for name in value if str(name).strip()]
+
+
 class LibraryMetadataCache:
     """Caches ``/list`` rows; primary key is basename+size, not full path."""
 
-    def __init__(self, db_path: Path) -> None:
-        self._path = str(db_path)
+    def __init__(self, path_or_db: str | Path | Database) -> None:
+        self.db = as_database(path_or_db, 'library')
+        if isinstance(path_or_db, Database):
+            self._path = str(self.db.path) if self.db.path else None
+        else:
+            self._path = str(path_or_db)
         self._init_db()
 
-    def _connect(self) -> sqlite3.Connection:
-        return connect_sqlite(self._path, row_factory=True)
+    def _connect(self):
+        return self.db.connect()
 
     def _init_db(self) -> None:
+        # The Postgres schema is created by migrations; only SQLite needs DDL.
+        if self.db.dialect is not Dialect.SQLITE:
+            return
         with self._connect() as conn:
             row = conn.execute(
                 "SELECT sql FROM sqlite_master WHERE name='library_metadata'"
@@ -123,6 +180,7 @@ class LibraryMetadataCache:
                         album_artist TEXT NOT NULL DEFAULT '',
                         track_number INTEGER NOT NULL DEFAULT 0,
                         year TEXT NOT NULL DEFAULT '',
+                        release_date TEXT NOT NULL DEFAULT '',
                         duration REAL NOT NULL DEFAULT 0,
                         meta_version INTEGER NOT NULL DEFAULT 1,
                         codec TEXT NOT NULL DEFAULT '',
@@ -130,6 +188,10 @@ class LibraryMetadataCache:
                         sample_rate INTEGER NOT NULL DEFAULT 0,
                         channels INTEGER NOT NULL DEFAULT 0,
                         genre TEXT NOT NULL DEFAULT '',
+                        explicit INTEGER NOT NULL DEFAULT 0,
+                        artists TEXT NOT NULL DEFAULT '[]',
+                        compilation INTEGER NOT NULL DEFAULT 0,
+                        isrc TEXT NOT NULL DEFAULT '',
                         file_mtime_ns INTEGER NOT NULL,
                         file_size INTEGER NOT NULL,
                         cached_at TEXT NOT NULL
@@ -145,7 +207,7 @@ class LibraryMetadataCache:
             self._ensure_columns(conn)
 
     @staticmethod
-    def _ensure_columns(conn: sqlite3.Connection) -> None:
+    def _ensure_columns(conn: Connection) -> None:
         cols = {
             str(r[1])
             for r in conn.execute('PRAGMA table_info(library_metadata)')
@@ -157,7 +219,7 @@ class LibraryMetadataCache:
                 )
 
     @staticmethod
-    def _migrate_legacy_table(conn: sqlite3.Connection) -> None:
+    def _migrate_legacy_table(conn: Connection) -> None:
         conn.execute("""
             CREATE TABLE library_metadata_new (
                 content_key TEXT PRIMARY KEY,
@@ -178,10 +240,7 @@ class LibraryMetadataCache:
             if not ck:
                 continue
             conn.execute(
-                """INSERT OR REPLACE INTO library_metadata_new
-                   (content_key, filename, title, artist, album,
-                    file_mtime_ns, file_size, cached_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                _LEGACY_INSERT,
                 (
                     ck,
                     filename,
@@ -261,8 +320,8 @@ class LibraryMetadataCache:
         ]
         filenames = [str(p['name']) for p in prepared if p.get('ready')]
 
-        by_ck: dict[str, sqlite3.Row] = {}
-        by_name: dict[str, sqlite3.Row] = {}
+        by_ck: dict[str, Any] = {}
+        by_name: dict[str, Any] = {}
         with self._connect() as conn:
             for chunk in _chunked(content_keys, 400):
                 placeholders = ','.join('?' * len(chunk))
@@ -475,7 +534,7 @@ class LibraryMetadataCache:
 
     @staticmethod
     def _store_conn(
-        conn: sqlite3.Connection,
+        conn: Connection,
         filename: str,
         content_key: Optional[str],
         entry: dict[str, Any],
@@ -488,11 +547,13 @@ class LibraryMetadataCache:
         conn.execute(
             """INSERT INTO library_metadata
                (content_key, filename, title, artist, album, has_cover,
-                cover_px, album_artist, track_number, year, duration,
+                     cover_px, album_artist, track_number, year, release_date,
+                     duration,
                 meta_version, codec, bitrate, sample_rate, channels, genre,
-                file_mtime_ns, file_size, cached_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                       ?, ?)
+                explicit, artists, compilation, isrc, file_mtime_ns,
+                file_size, cached_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                              ?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(content_key) DO UPDATE SET
                filename=excluded.filename,
                title=excluded.title,
@@ -503,6 +564,7 @@ class LibraryMetadataCache:
                album_artist=excluded.album_artist,
                track_number=excluded.track_number,
                year=excluded.year,
+               release_date=excluded.release_date,
                duration=excluded.duration,
                meta_version=excluded.meta_version,
                codec=excluded.codec,
@@ -510,6 +572,10 @@ class LibraryMetadataCache:
                sample_rate=excluded.sample_rate,
                channels=excluded.channels,
                genre=excluded.genre,
+               explicit=excluded.explicit,
+               artists=excluded.artists,
+               compilation=excluded.compilation,
+               isrc=excluded.isrc,
                file_mtime_ns=excluded.file_mtime_ns,
                file_size=excluded.file_size,
                cached_at=excluded.cached_at""",
@@ -524,6 +590,7 @@ class LibraryMetadataCache:
                 str(entry.get('album_artist') or ''),
                 int(entry.get('track_number') or 0),
                 str(entry.get('year') or ''),
+                str(entry.get('release_date') or ''),
                 float(entry.get('duration') or 0.0),
                 META_VERSION,
                 str(entry.get('codec') or ''),
@@ -531,6 +598,13 @@ class LibraryMetadataCache:
                 int(entry.get('sample_rate') or 0),
                 int(entry.get('channels') or 0),
                 str(entry.get('genre') or ''),
+                1 if entry.get('explicit') else 0,
+                json.dumps(
+                    [str(a) for a in entry.get('artists') or []],
+                    ensure_ascii=False,
+                ),
+                1 if entry.get('compilation') else 0,
+                str(entry.get('isrc') or ''),
                 mtime_ns,
                 file_size,
                 _now_iso(),

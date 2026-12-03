@@ -3,12 +3,37 @@
 
 /** Categories the backend scans for, in the order they're shown. */
 export const CATEGORIES = ['artwork', 'lyrics', 'metadata']
+// Opt-in kinds a scan only looks for when asked: ISRCs for older
+// files, and Deemix's replacement audio.
+const SUPPORTED_CATEGORIES = [...CATEGORIES, 'isrc', 'audio']
+
+/** Only explicit catalog tracks can override an old album label. */
+export function deezerRecordingId(value) {
+  try {
+    const url = new URL(String(value || '').trim())
+    if (
+      url.protocol !== 'https:' ||
+      !['deezer.com', 'www.deezer.com'].includes(url.hostname) ||
+      url.username ||
+      url.password ||
+      url.port
+    )
+      return ''
+    return (
+      url.pathname.match(
+        /^\/(?:[a-z]{2}\/)?track\/([1-9][0-9]{0,19})\/?$/
+      )?.[1] || ''
+    )
+  } catch {
+    return ''
+  }
+}
 
 /** Where artwork may come from; `highest` compares every source. */
 export const ARTWORK_SOURCES = ['highest', 'spotify', 'itunes', 'youtube-music']
 
 /** Target sizes offered for "upgrade artwork below". */
-export const ARTWORK_SIZES = [300, 500, 600, 1000, 1200]
+export const ARTWORK_SIZES = [300, 600, 1000, 1200, 1400]
 
 const EMPTY_COUNTS = {
   total: 0,
@@ -27,6 +52,9 @@ export function normalizeStatus(payload) {
   const run = data.run || null
   return {
     state: String(data.state || 'idle'),
+    deemixAvailable: Boolean(data.deemix_available),
+    finalizationError: String(data.finalization_error || ''),
+    replacements: data.replacements || {},
     run,
     counts: { ...EMPTY_COUNTS, ...(data.counts || {}) },
     scan: {
@@ -40,10 +68,20 @@ export function normalizeStatus(payload) {
       // Tracks the scan didn't read because every category had been
       // looked at recently enough.
       recentlyChecked: Number(data.summary?.recently_checked) || 0,
+      // Of the tracks missing lyrics, those with only unsynced ones
+      // (Time-synced lyrics only).
+      plainLyricsOnly: Number(data.summary?.plain_lyrics_only) || 0,
       libraryTracks: Number(data.summary?.library_tracks) || 0,
       libraryBytes: Number(data.summary?.library_bytes) || 0,
     },
     options: run?.options || {},
+    // How the lyrics part of the run went.
+    lyrics: {
+      added: Number(data.lyrics?.added) || 0,
+      notFound: Number(data.lyrics?.not_found) || 0,
+      failed: Number(data.lyrics?.failed) || 0,
+      pending: Number(data.lyrics?.pending) || 0,
+    },
   }
 }
 
@@ -119,7 +157,7 @@ export function scanProgress(scan) {
 
 /** Total bytes of the tracks a scan queued, for the byte estimate. */
 export function queuedBytes(summary) {
-  return CATEGORIES.reduce(
+  return SUPPORTED_CATEGORIES.reduce(
     (max, name) => Math.max(max, Number(summary.categoryBytes[name]) || 0),
     0
   )
@@ -127,7 +165,9 @@ export function queuedBytes(summary) {
 
 /** Categories a scan actually found something for. */
 export function foundCategories(summary) {
-  return CATEGORIES.filter((name) => (summary.categories[name] || 0) > 0)
+  return SUPPORTED_CATEGORIES.filter(
+    (name) => (summary.categories[name] || 0) > 0
+  )
 }
 
 /**
@@ -142,7 +182,7 @@ export function toggleCategory(selected, name, on) {
   const next = new Set(selected)
   if (on) next.add(name)
   else next.delete(name)
-  return CATEGORIES.filter((item) => next.has(item))
+  return SUPPORTED_CATEGORIES.filter((item) => next.has(item))
 }
 
 /** Tracks that would run, given a selection (a track may need several). */

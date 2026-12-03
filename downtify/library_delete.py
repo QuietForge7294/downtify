@@ -300,7 +300,17 @@ def _m3u_paths_for_playlist(
         download_dir / safe / f'{safe}.m3u',
     ]
     if organize_by_artist:
-        return [paths[0]]
+        paths = paths[:1]
+    # Keep canonical candidates for cover cleanup even without an M3U.
+    for directory in {path.parent for path in paths}:
+        try:
+            paths.extend(
+                path
+                for path in directory.iterdir()
+                if path.stem == safe and path.suffix.lower() == '.m3u8'
+            )
+        except OSError:
+            continue
     return paths
 
 
@@ -612,6 +622,29 @@ def delete_playlist_from_library(
         settings,
         track_index=state.track_index,
     )
+    if getattr(state, 'library_trash', None) is not None:
+        manual = _drop_manual_playlist_if_any(ctx, download_dir, pl_name)
+        if manual is not None:
+            return manual
+        if state.playlist_catalog is not None:
+            state.playlist_catalog.delete_playlist(pl_name)
+        remove_playlist_shell(
+            pl_name,
+            download_dir,
+            organize_by_artist=bool(
+                settings.get('organize_by_artist')
+                or settings.get('organize_by_album')
+            ),
+        )
+        return {
+            'ok': True,
+            'playlist': pl_name,
+            'files': [],
+            'deleted_count': 0,
+            'failed_count': 0,
+            'failed': [],
+            'playlists_affected': [pl_name],
+        }
     return _drop_manual_playlist_if_any(
         ctx, download_dir, pl_name
     ) or _delete_imported_playlist(pl_name, download_dir, settings, state, ctx)

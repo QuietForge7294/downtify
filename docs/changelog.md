@@ -4,6 +4,304 @@ icon: lucide/history
 
 # Changelog
 
+## [3.12.0](https://github.com/henriquesebastiao/downtify/tree/3.12.0) (2026-11-20)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.11.0...3.12.0)
+
+**Implemented enhancements:**
+
+- A song I replaced or deleted comes back: Downtify downloads it again \(and what Doctor duplicate cleanup needs\) [\#582](https://github.com/henriquesebastiao/downtify/issues/582)
+- Automatic Cookie Puller [\#569](https://github.com/henriquesebastiao/downtify/issues/569)
+- Playlist Monitor sweeps \(and other queue additions\) should respect the Parallel downloads limit [\#548](https://github.com/henriquesebastiao/downtify/issues/548)
+
+**Merged pull requests:**
+
+- fix\(covers\): every download aims for 1200px covers from four sources [\#632](https://github.com/henriquesebastiao/downtify/pull/632) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat: backup and restore [\#630](https://github.com/henriquesebastiao/downtify/pull/630) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- fix\(monitor\): watch downloads share the Parallel downloads limit [\#629](https://github.com/henriquesebastiao/downtify/pull/629) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(covers\): option to always embed the largest cover [\#628](https://github.com/henriquesebastiao/downtify/pull/628) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(queue\): show why slskd wasn't used, and clear a watch's failures [\#627](https://github.com/henriquesebastiao/downtify/pull/627) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(slskd\): keep a shared file's own cover when it's bigger [\#626](https://github.com/henriquesebastiao/downtify/pull/626) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(settings\): say what each audio source needs [\#625](https://github.com/henriquesebastiao/downtify/pull/625) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(lyrics\): Kugou, LRCLIB search, synced-only, and "Scan and find lyrics" [\#624](https://github.com/henriquesebastiao/downtify/pull/624) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(monitor\): show announced releases and download them on release day [\#623](https://github.com/henriquesebastiao/downtify/pull/623) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(queue\): show which Monitor watch is downloading each song [\#622](https://github.com/henriquesebastiao/downtify/pull/622) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(monitor\): a click on a watch's row opens its page [\#621](https://github.com/henriquesebastiao/downtify/pull/621) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Navidrome: optionally hold library scans while someone is listening [\#619](https://github.com/henriquesebastiao/downtify/pull/619) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Doctor: fix 'Same songs' grouping; decide on each playlist group, then apply at once [\#618](https://github.com/henriquesebastiao/downtify/pull/618) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Doctor: show what's in slskd's folder next to what Downtify counts [\#617](https://github.com/henriquesebastiao/downtify/pull/617) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Monitor: find an artist by name, and warn about Spotify user links [\#616](https://github.com/henriquesebastiao/downtify/pull/616) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Covers: the minimum cover size raises the first request, and smaller cover sizes are greyed out [\#615](https://github.com/henriquesebastiao/downtify/pull/615) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Doctor: fold-out sections, playlist covers, and check again after a repair [\#614](https://github.com/henriquesebastiao/downtify/pull/614) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat\(cookies\): keep the YouTube cookies.txt signed in automatically [\#613](https://github.com/henriquesebastiao/downtify/pull/613) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(library\): never pick a replaced upload again; keep files swapped on disk [\#612](https://github.com/henriquesebastiao/downtify/pull/612) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- ci\(docker\): tag releases with their major and minor lines too [\#611](https://github.com/henriquesebastiao/downtify/pull/611) ([henriquesebastiao](https://github.com/henriquesebastiao))
+
+## [3.11.0](https://github.com/henriquesebastiao/downtify/tree/3.11.0) (2026-11-17)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.10.0...3.11.0)
+
+**Implemented enhancements:**
+
+- Add a karaoke view to the full-screen player [\#558](https://github.com/henriquesebastiao/downtify/issues/558)
+- Permanent Delete and block action with companion Android support [\#553](https://github.com/henriquesebastiao/downtify/issues/553)
+
+**Fixed bugs:**
+
+- Random "ERROR: '/data/cookies.txt' does not look like a Netscape format cookies file" [\#570](https://github.com/henriquesebastiao/downtify/issues/570)
+- No apparent way to close the in-app audio player [\#567](https://github.com/henriquesebastiao/downtify/issues/567)
+
+**Closed issues:**
+
+- Optional PostgreSQL backend: database layer, pooling and versioned migrations [\#609](https://github.com/henriquesebastiao/downtify/issues/609)
+- SQLite write contention, blocking auth checks and a database-aware health check [\#608](https://github.com/henriquesebastiao/downtify/issues/608)
+- Ship PostgreSQL in Docker Compose, with make targets, docs and CI [\#607](https://github.com/henriquesebastiao/downtify/issues/607)
+- Migrate an existing SQLite install to PostgreSQL with a verified copy [\#606](https://github.com/henriquesebastiao/downtify/issues/606)
+- Run every store and the server on SQLite or PostgreSQL [\#605](https://github.com/henriquesebastiao/downtify/issues/605)
+- Minimum cover size instead of a fixed cover size [\#574](https://github.com/henriquesebastiao/downtify/issues/574)
+- Doctor: repair what older Downtify versions left behind \(slskd leftovers, duplicate playlists and songs\) [\#572](https://github.com/henriquesebastiao/downtify/issues/572)
+
+**Merged pull requests:**
+
+- Add an optional PostgreSQL backend \(DATABASE\_URL\), with a verified SQLite migration [\#610](https://github.com/henriquesebastiao/downtify/pull/610) ([michaelmoskie](https://github.com/michaelmoskie))
+- Monitor: a Wanted tab — every artist's missing releases, with Check all and Download all [\#604](https://github.com/henriquesebastiao/downtify/pull/604) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Fix: Preserve Original Cover Art When Replacing FLAC Audio [\#603](https://github.com/henriquesebastiao/downtify/pull/603) ([pakhozako](https://github.com/pakhozako))
+- Monitor: change many watches at once, and check every 3 days [\#602](https://github.com/henriquesebastiao/downtify/pull/602) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Fix concurrent edits being overwritten during manual playlist maintenance [\#601](https://github.com/henriquesebastiao/downtify/pull/601) ([pakhozako](https://github.com/pakhozako))
+- Fix cover thumbnail cache isolation across library directories [\#600](https://github.com/henriquesebastiao/downtify/pull/600) ([pakhozako](https://github.com/pakhozako))
+- Fix stream cache cancellation and concurrency control [\#599](https://github.com/henriquesebastiao/downtify/pull/599) ([pakhozako](https://github.com/pakhozako))
+- feat: Ratings from Deezer \(dztnr in Downtify\) [\#598](https://github.com/henriquesebastiao/downtify/pull/598) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- feat: write ISRC codes into downloads and match songs by them first [\#597](https://github.com/henriquesebastiao/downtify/pull/597) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Artist Watch: check what the library has of each release, and download what's missing [\#596](https://github.com/henriquesebastiao/downtify/pull/596) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Update French translation for 'queue' term [\#595](https://github.com/henriquesebastiao/downtify/pull/595) ([jbdesbas](https://github.com/jbdesbas))
+- Fix expiration handling for pairing codes and WebSocket tickets [\#594](https://github.com/henriquesebastiao/downtify/pull/594) ([pakhozako](https://github.com/pakhozako))
+- Fix podcast enclosure selection when feeds contain multiple attachments [\#593](https://github.com/henriquesebastiao/downtify/pull/593) ([pakhozako](https://github.com/pakhozako))
+- Fix local M3U8 playlist discovery and maintenance [\#592](https://github.com/henriquesebastiao/downtify/pull/592) ([pakhozako](https://github.com/pakhozako))
+- Fix external-library track reconciliation in hourly monitoring [\#591](https://github.com/henriquesebastiao/downtify/pull/591) ([pakhozako](https://github.com/pakhozako))
+- Fix ZIP export for audio files over 2 GiB [\#590](https://github.com/henriquesebastiao/downtify/pull/590) ([pakhozako](https://github.com/pakhozako))
+- Artist Watch: a catalogue of the artist's releases, with a switch per release [\#589](https://github.com/henriquesebastiao/downtify/pull/589) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Read Artist Watch discographies from MusicBrainz too [\#588](https://github.com/henriquesebastiao/downtify/pull/588) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Replace audio from a file; downloads keep hand-replaced files [\#587](https://github.com/henriquesebastiao/downtify/pull/587) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Preserve transcoded stream validators on cache hits [\#586](https://github.com/henriquesebastiao/downtify/pull/586) ([michaelmoskie](https://github.com/michaelmoskie))
+- docs: complete Simplified Chinese feature translations and fix iOS links [\#585](https://github.com/henriquesebastiao/downtify/pull/585) ([pakhozako](https://github.com/pakhozako))
+- Doctor: merge duplicate songs, keep both, listen before deciding [\#584](https://github.com/henriquesebastiao/downtify/pull/584) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Read Artist Watch discographies from Deezer too [\#583](https://github.com/henriquesebastiao/downtify/pull/583) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- fix\(player\): add a close button to the player bar [\#580](https://github.com/henriquesebastiao/downtify/pull/580) ([monarchsofchaos004-gif](https://github.com/monarchsofchaos004-gif))
+- Stop Artist Watch from downloading songs the library already has [\#579](https://github.com/henriquesebastiao/downtify/pull/579) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Add CodSpeed performance benchmarks [\#578](https://github.com/henriquesebastiao/downtify/pull/578) ([codspeed[bot]](https://github.com/apps/codspeed))
+- Stop concurrent downloads corrupting the shared cookies.txt [\#577](https://github.com/henriquesebastiao/downtify/pull/577) ([chiliec](https://github.com/chiliec))
+- Add a minimum cover size setting [\#576](https://github.com/henriquesebastiao/downtify/pull/576) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Add a Doctor settings tab to repair what older versions left behind [\#575](https://github.com/henriquesebastiao/downtify/pull/575) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Add fine-tune quality controls for the slskd source [\#571](https://github.com/henriquesebastiao/downtify/pull/571) ([BigBrownMF69](https://github.com/BigBrownMF69))
+- Keep catalog stream ETags stable across range requests [\#565](https://github.com/henriquesebastiao/downtify/pull/565) ([michaelmoskie](https://github.com/michaelmoskie))
+- Search for audio when retrying downloads without a URL [\#563](https://github.com/henriquesebastiao/downtify/pull/563) ([michaelmoskie](https://github.com/michaelmoskie))
+- feat-allow-metadata-modification [\#562](https://github.com/henriquesebastiao/downtify/pull/562) ([michaelmoskie](https://github.com/michaelmoskie))
+- build\(deps\): bump zeroconf from 0.153.0 to 0.154.0 [\#561](https://github.com/henriquesebastiao/downtify/pull/561) ([dependabot[bot]](https://github.com/apps/dependabot))
+- feat\(player\): add a karaoke view with a projected window [\#559](https://github.com/henriquesebastiao/downtify/pull/559) ([fvidals](https://github.com/fvidals))
+- feat\(player\): make desktop playback controls resizable [\#557](https://github.com/henriquesebastiao/downtify/pull/557) ([michaelmoskie](https://github.com/michaelmoskie))
+- Add playlist editing endpoints for connected clients [\#556](https://github.com/henriquesebastiao/downtify/pull/556) ([michaelmoskie](https://github.com/michaelmoskie))
+- build\(deps\): bump docker/login-action from 4.7.0 to 4.8.0 [\#555](https://github.com/henriquesebastiao/downtify/pull/555) ([dependabot[bot]](https://github.com/apps/dependabot))
+- Add iOS App Source Link [\#549](https://github.com/henriquesebastiao/downtify/pull/549) ([michaelmoskie](https://github.com/michaelmoskie))
+- Add Traditional Chinese \(zh-TW\) translation [\#545](https://github.com/henriquesebastiao/downtify/pull/545) ([monarchsofchaos004-gif](https://github.com/monarchsofchaos004-gif))
+
+## [3.10.0](https://github.com/henriquesebastiao/downtify/tree/3.10.0) (2026-11-06)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.9.0...3.10.0)
+
+**Implemented enhancements:**
+
+- Native HTTP/SOCKS5 proxy support across outbound services \(optional strict mode\) [\#521](https://github.com/henriquesebastiao/downtify/issues/521)
+- Feature request: Remove Soulseek source copies after successful import into the Downtify library [\#493](https://github.com/henriquesebastiao/downtify/issues/493)
+- Apply the audio source order \(slskd first\) to downloads started from the search bar [\#420](https://github.com/henriquesebastiao/downtify/issues/420)
+- slskd: add strict format priority and allowed-format filtering \(e.g. FLAC → 320 kbps MP3\) [\#417](https://github.com/henriquesebastiao/downtify/issues/417)
+- Playlist diagnostics / health summary [\#402](https://github.com/henriquesebastiao/downtify/issues/402)
+- Feature request: connect with Spotify to choose imports from user playlists [\#383](https://github.com/henriquesebastiao/downtify/issues/383)
+- Feature Request: Lidarr-style Artist Library & Discography Monitoring [\#317](https://github.com/henriquesebastiao/downtify/issues/317)
+- Original file format downloading option [\#249](https://github.com/henriquesebastiao/downtify/issues/249)
+
+**Fixed bugs:**
+
+- Title Streaming from an album can play the wrong track: `videoIdFor()` takes the first search hit and ignores duration [\#514](https://github.com/henriquesebastiao/downtify/issues/514)
+- Navidrome playlist sync misses tracks unless "Report Real Path" is enabled [\#392](https://github.com/henriquesebastiao/downtify/issues/392)
+- Possible race condition: slskd downloads bypass the per-target lock [\#389](https://github.com/henriquesebastiao/downtify/issues/389)
+- 500 error viewing lyrics for FLAC files — ValueError in \_embedded\_lyrics [\#374](https://github.com/henriquesebastiao/downtify/issues/374)
+- ValueError during library upgrade scan on .opus files with embedded lyrics [\#371](https://github.com/henriquesebastiao/downtify/issues/371)
+- Every downloaded song is just called "unknown.mp3" [\#264](https://github.com/henriquesebastiao/downtify/issues/264)
+
+**Closed issues:**
+
+- Question: could manual playlists hold more than 500 tracks? [\#488](https://github.com/henriquesebastiao/downtify/issues/488)
+
+**Merged pull requests:**
+
+- Add first-interaction action [\#544](https://github.com/henriquesebastiao/downtify/pull/544) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix: improve playlist editing, Soulseek locking, and Navidrome matching [\#543](https://github.com/henriquesebastiao/downtify/pull/543) ([pakhozako](https://github.com/pakhozako))
+- feat\(playlists\): reorder Library playlists and repeat songs in them [\#541](https://github.com/henriquesebastiao/downtify/pull/541) ([ruflas](https://github.com/ruflas))
+- Add stale action [\#540](https://github.com/henriquesebastiao/downtify/pull/540) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix\(slskd\): remove source files after successful import [\#539](https://github.com/henriquesebastiao/downtify/pull/539) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix\(player\): reject streaming matches with wrong duration [\#538](https://github.com/henriquesebastiao/downtify/pull/538) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix\(lyrics\): safely read embedded lyrics across audio formats [\#537](https://github.com/henriquesebastiao/downtify/pull/537) ([pakhozako](https://github.com/pakhozako))
+- docs\(i18n\): add Simplified Chinese documentation [\#536](https://github.com/henriquesebastiao/downtify/pull/536) ([pakhozako](https://github.com/pakhozako))
+- feat\(proxy\): support strict outbound HTTP and SOCKS routing [\#535](https://github.com/henriquesebastiao/downtify/pull/535) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix\(download\): honor source order for search results [\#534](https://github.com/henriquesebastiao/downtify/pull/534) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(slskd\): add strict format priority and whitelist [\#533](https://github.com/henriquesebastiao/downtify/pull/533) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: add playlist pipeline diagnostics [\#532](https://github.com/henriquesebastiao/downtify/pull/532) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(downloads\): keep the best available original audio [\#530](https://github.com/henriquesebastiao/downtify/pull/530) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(i18n\): add Simplified Chinese \(zh-CN\) translation [\#529](https://github.com/henriquesebastiao/downtify/pull/529) ([pakhozako](https://github.com/pakhozako))
+
+## [3.9.0](https://github.com/henriquesebastiao/downtify/tree/3.9.0) (2026-11-03)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.8.1...3.9.0)
+
+**Implemented enhancements:**
+
+- Add release date to library table [\#523](https://github.com/henriquesebastiao/downtify/issues/523)
+- Custom cover images for my own playlists, and an optional per-user library mode with download quotas [\#520](https://github.com/henriquesebastiao/downtify/issues/520)
+- \[FR\] Add OIDC authentication support [\#453](https://github.com/henriquesebastiao/downtify/issues/453)
+
+**Merged pull requests:**
+
+- feat\(auth\): add optional OpenID Connect login [\#527](https://github.com/henriquesebastiao/downtify/pull/527) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(playlists\): support custom playlist covers [\#525](https://github.com/henriquesebastiao/downtify/pull/525) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(library\): sort tracks by release date [\#524](https://github.com/henriquesebastiao/downtify/pull/524) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- Fix queued YouTube video playback [\#522](https://github.com/henriquesebastiao/downtify/pull/522) ([michaelmoskie](https://github.com/michaelmoskie))
+
+## [3.8.1](https://github.com/henriquesebastiao/downtify/tree/3.8.1) (2026-10-31)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.8.0...3.8.1)
+
+**Merged pull requests:**
+
+- perf: serve library pages without waiting on the disk [\#519](https://github.com/henriquesebastiao/downtify/pull/519) ([ruflas](https://github.com/ruflas))
+- fix\(player\): keep Now playing in place at the end of the lyrics [\#518](https://github.com/henriquesebastiao/downtify/pull/518) ([ruflas](https://github.com/ruflas))
+- feat\(search\): open a song result's album or artist from its row [\#517](https://github.com/henriquesebastiao/downtify/pull/517) ([michaelmcg](https://github.com/michaelmcg))
+- feat\(player\): add safe playback normalization levels [\#516](https://github.com/henriquesebastiao/downtify/pull/516) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: pause server downloads and watches from settings and monitor [\#515](https://github.com/henriquesebastiao/downtify/pull/515) ([QuietForge7294](https://github.com/QuietForge7294))
+- perf: reduce idle slskd polling and repeated disk scans [\#513](https://github.com/henriquesebastiao/downtify/pull/513) ([QuietForge7294](https://github.com/QuietForge7294))
+
+## [3.8.0](https://github.com/henriquesebastiao/downtify/tree/3.8.0) (2026-10-29)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.7.0...3.8.0)
+
+**Implemented enhancements:**
+
+- Feature request: Add a graceful pause/resume control for the download queue [\#494](https://github.com/henriquesebastiao/downtify/issues/494)
+- Feature request: Track playlist origins, activity rates, and storage usage per monitored playlist [\#492](https://github.com/henriquesebastiao/downtify/issues/492)
+- Feature request: Show library storage growth and usage by audio source [\#491](https://github.com/henriquesebastiao/downtify/issues/491)
+- Option to remove songs from source playlist [\#466](https://github.com/henriquesebastiao/downtify/issues/466)
+- Add link to purchase music [\#429](https://github.com/henriquesebastiao/downtify/issues/429)
+- Search/filter inside playlist pages [\#401](https://github.com/henriquesebastiao/downtify/issues/401)
+
+**Fixed bugs:**
+
+- Downtify 3.7.0 hangs on startup in Umbrel [\#498](https://github.com/henriquesebastiao/downtify/issues/498)
+
+**Closed issues:**
+
+- Opt-in administrator music trash with 30-day recovery [\#510](https://github.com/henriquesebastiao/downtify/issues/510)
+- Optional download exclusions and cumulative attempt budgets [\#509](https://github.com/henriquesebastiao/downtify/issues/509)
+- Quick watch actions from artist pages and Deezer chart playlists [\#438](https://github.com/henriquesebastiao/downtify/issues/438)
+
+**Merged pull requests:**
+
+- feat: add opt-in administrator music trash with 30-day recovery [\#512](https://github.com/henriquesebastiao/downtify/pull/512) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: add reversible download exclusions and cumulative attempt budgets [\#511](https://github.com/henriquesebastiao/downtify/pull/511) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: library storage and usage page \(\#491\) [\#508](https://github.com/henriquesebastiao/downtify/pull/508) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: playlist provenance and per-watch activity and storage stats \(\#492\) [\#507](https://github.com/henriquesebastiao/downtify/pull/507) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: pause and resume the download queue \(\#494\) [\#506](https://github.com/henriquesebastiao/downtify/pull/506) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- Fix legacy-encoded M3U playlists breaking Library requests [\#505](https://github.com/henriquesebastiao/downtify/pull/505) ([a8h](https://github.com/a8h))
+- feat: let apps sign in with a username and password [\#504](https://github.com/henriquesebastiao/downtify/pull/504) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- chore\(deps\): bump docker/login-action from 4.6.0 to 4.7.0 [\#503](https://github.com/henriquesebastiao/downtify/pull/503) ([dependabot[bot]](https://github.com/apps/dependabot))
+- chore\(deps-dev\): bump ruff from 0.17.1 to 0.17.2 [\#502](https://github.com/henriquesebastiao/downtify/pull/502) ([dependabot[bot]](https://github.com/apps/dependabot))
+- chore\(deps\): bump yt-dlp from 2026.8.19 to 2026.10.21 [\#501](https://github.com/henriquesebastiao/downtify/pull/501) ([dependabot[bot]](https://github.com/apps/dependabot))
+- fix: keep monitored names readable with adjustable columns [\#500](https://github.com/henriquesebastiao/downtify/pull/500) ([QuietForge7294](https://github.com/QuietForge7294))
+- fix: honor audio provider order for known YouTube videos [\#499](https://github.com/henriquesebastiao/downtify/pull/499) ([QuietForge7294](https://github.com/QuietForge7294))
+- fix: validate every track of monitored artist releases [\#496](https://github.com/henriquesebastiao/downtify/pull/496) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: suggest artists from personal listening and library [\#495](https://github.com/henriquesebastiao/downtify/pull/495) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: search and filter a whole playlist from its page [\#487](https://github.com/henriquesebastiao/downtify/pull/487) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: show where to buy a song to support the artist [\#486](https://github.com/henriquesebastiao/downtify/pull/486) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: hide songs from an imported playlist and keep them out [\#485](https://github.com/henriquesebastiao/downtify/pull/485) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: add a server-wide library-only music mode [\#484](https://github.com/henriquesebastiao/downtify/pull/484) ([QuietForge7294](https://github.com/QuietForge7294))
+- ci: adding an action to automatically add issues and pull requests to the Downtify project in GitHub Actions [\#481](https://github.com/henriquesebastiao/downtify/pull/481) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- docs: translate the documentation into every app language [\#480](https://github.com/henriquesebastiao/downtify/pull/480) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: add optional playback loudness normalization [\#479](https://github.com/henriquesebastiao/downtify/pull/479) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: save linked playlists using existing library tracks [\#478](https://github.com/henriquesebastiao/downtify/pull/478) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: import selected M3U playlists from music folders [\#476](https://github.com/henriquesebastiao/downtify/pull/476) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: collaborate on playlist tracks with named users [\#475](https://github.com/henriquesebastiao/downtify/pull/475) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: customize synchronized playlist display names [\#474](https://github.com/henriquesebastiao/downtify/pull/474) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: pin favorite playlists on the home screen [\#473](https://github.com/henriquesebastiao/downtify/pull/473) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: safely replace library recordings through Deemix [\#470](https://github.com/henriquesebastiao/downtify/pull/470) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: prefer a configured external library folder [\#469](https://github.com/henriquesebastiao/downtify/pull/469) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: add opt-in Deemix audio source [\#468](https://github.com/henriquesebastiao/downtify/pull/468) ([QuietForge7294](https://github.com/QuietForge7294))
+- fix: publish upgrade lyrics across filesystem boundaries [\#440](https://github.com/henriquesebastiao/downtify/pull/440) ([QuietForge7294](https://github.com/QuietForge7294))
+- feat: follow artists and Deezer chart playlists in place [\#439](https://github.com/henriquesebastiao/downtify/pull/439) ([QuietForge7294](https://github.com/QuietForge7294))
+- Added support for SoundCloud, adds SoundCloud for available source [\#424](https://github.com/henriquesebastiao/downtify/pull/424) ([the1andoni](https://github.com/the1andoni))
+- fix: multiples artists issues [\#411](https://github.com/henriquesebastiao/downtify/pull/411) ([fvidals](https://github.com/fvidals))
+
+## [3.7.0](https://github.com/henriquesebastiao/downtify/tree/3.7.0) (2026-10-21)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.6.0...3.7.0)
+
+**Implemented enhancements:**
+
+- Feature request: share playlists with other users \(view-only\), and detach imported playlists so they can be edited [\#465](https://github.com/henriquesebastiao/downtify/issues/465)
+- Explicit marker on tracks [\#431](https://github.com/henriquesebastiao/downtify/issues/431)
+
+**Fixed bugs:**
+
+- YouTube Music playlists are incorrectly processed as Spotify playlists \(0 tracks downloaded\) [\#460](https://github.com/henriquesebastiao/downtify/issues/460)
+- Library [\#430](https://github.com/henriquesebastiao/downtify/issues/430)
+- Can't sort in playlist view [\#427](https://github.com/henriquesebastiao/downtify/issues/427)
+- Could not find a YouTube match for ... [\#338](https://github.com/henriquesebastiao/downtify/issues/338)
+
+**Merged pull requests:**
+
+- feat\(playlists\): share playlists view-only, and detach an imported playlist [\#467](https://github.com/henriquesebastiao/downtify/pull/467) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(library\): sort a playlist's songs, and a sort menu for the Tracks tab [\#464](https://github.com/henriquesebastiao/downtify/pull/464) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix: share the library with every user, and let admins hide songs from them [\#463](https://github.com/henriquesebastiao/downtify/pull/463) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat: explicit marker on songs, in the file, the Library and the player [\#462](https://github.com/henriquesebastiao/downtify/pull/462) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- fix\(monitor\): YouTube Music playlists no longer hit Spotify and no longer come out empty [\#461](https://github.com/henriquesebastiao/downtify/pull/461) ([henriquesebastiao](https://github.com/henriquesebastiao))
+- feat\(i18n\): add Korean \(ko\) translation [\#459](https://github.com/henriquesebastiao/downtify/pull/459) ([gitcodeB](https://github.com/gitcodeB))
+
+## [3.6.0](https://github.com/henriquesebastiao/downtify/tree/3.6.0) (2026-10-20)
+
+[Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.5.0...3.6.0)
+
+**Implemented enhancements:**
+
+- implement a local music scan [\#432](https://github.com/henriquesebastiao/downtify/issues/432)
+
+**Fixed bugs:**
+
+- Queue tab switches back to “In Progress” while downloading [\#455](https://github.com/henriquesebastiao/downtify/issues/455)
+- Library pages slow, and 500s with "OSError: \[Errno 24\]" on a large NAS library [\#445](https://github.com/henriquesebastiao/downtify/issues/445)
+- slskd transfer in Completed, Rejected state waits for queued timeout instead of failing immediately [\#416](https://github.com/henriquesebastiao/downtify/issues/416)
+
+**Closed issues:**
+
+- Library Upgrade fails on intentionally read-only music mounts [\#443](https://github.com/henriquesebastiao/downtify/issues/443)
+- Large download queues spend quadratic work reconciling reactive rows [\#441](https://github.com/henriquesebastiao/downtify/issues/441)
+- Repeated artist matching stalls catalog finalization with large external libraries [\#436](https://github.com/henriquesebastiao/downtify/issues/436)
+- Title match fails when the title contains " - " and the candidate has a "\(feat. …\)" suffix [\#433](https://github.com/henriquesebastiao/downtify/issues/433)
+
+**Merged pull requests:**
+
+- fix: stop the catalog worker again when the app shuts down [\#458](https://github.com/henriquesebastiao/downtify/pull/458) ([ruflas](https://github.com/ruflas))
+- Keep the Queue tab put while a batch downloads [\#457](https://github.com/henriquesebastiao/downtify/pull/457) ([chiliec](https://github.com/chiliec))
+- Add de - german translation [\#456](https://github.com/henriquesebastiao/downtify/pull/456) ([Raspi-it](https://github.com/Raspi-it))
+- chore\(deps-dev\): bump ruff from 0.17.0 to 0.17.1 [\#452](https://github.com/henriquesebastiao/downtify/pull/452) ([dependabot[bot]](https://github.com/apps/dependabot))
+- perf: Library grids render visible rows only and use scaled covers [\#451](https://github.com/henriquesebastiao/downtify/pull/451) ([ruflas](https://github.com/ruflas))
+- perf: stop walking the library tree on playlist reads and per download [\#450](https://github.com/henriquesebastiao/downtify/pull/450) ([ruflas](https://github.com/ruflas))
+- perf: cache checked sign-ins for 30 s, cleared on any revocation [\#449](https://github.com/henriquesebastiao/downtify/pull/449) ([ruflas](https://github.com/ruflas))
+- perf: count served bytes in memory instead of a write per response [\#448](https://github.com/henriquesebastiao/downtify/pull/448) ([ruflas](https://github.com/ruflas))
+- perf: playlist batch summaries in memory, without blocking the Library [\#447](https://github.com/henriquesebastiao/downtify/pull/447) ([ruflas](https://github.com/ruflas))
+- fix: close SQLite connections when their with-block ends [\#446](https://github.com/henriquesebastiao/downtify/pull/446) ([ruflas](https://github.com/ruflas))
+- fix: skip library upgrades on read-only filesystems [\#444](https://github.com/henriquesebastiao/downtify/pull/444) ([QuietForge7294](https://github.com/QuietForge7294))
+- perf: reconcile reactive download queues in linear time [\#442](https://github.com/henriquesebastiao/downtify/pull/442) ([QuietForge7294](https://github.com/QuietForge7294))
+- perf: keep catalog folding off the web process [\#437](https://github.com/henriquesebastiao/downtify/pull/437) ([QuietForge7294](https://github.com/QuietForge7294))
+- Match titles with a dash against candidates with a feat. suffix [\#435](https://github.com/henriquesebastiao/downtify/pull/435) ([cristianchiriac](https://github.com/cristianchiriac))
+- Treat rejected and timed out slskd transfers as failed [\#434](https://github.com/henriquesebastiao/downtify/pull/434) ([cristianchiriac](https://github.com/cristianchiriac))
+
 ## [3.5.0](https://github.com/henriquesebastiao/downtify/tree/3.5.0) (2026-10-14)
 
 [Full Changelog](https://github.com/henriquesebastiao/downtify/compare/3.4.0...3.5.0)

@@ -16,6 +16,7 @@ docker/
 
 # Local scratch file for drafting commit messages
 commit-message.md
+release-notes.md
 
 # Created by https://www.toptal.com/developers/gitignore/api/python
 # Edit at https://www.toptal.com/developers/gitignore?templates=python
@@ -312,6 +313,8 @@ frontend/dist/
 data/downtify_monitor.db
 data/settings.json
 
-.claude/
+.claude/*
+!.claude/skills/
 data/
 design/
+.local/

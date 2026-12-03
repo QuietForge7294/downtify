@@ -35,6 +35,25 @@
           {{ artists
           }}<span v-if="song.album_name"> · {{ song.album_name }}</span>
         </p>
+        <RouterLink
+          v-if="item.watch"
+          :to="watchRouteFor(item.watch)"
+          class="mt-1 flex w-fit max-w-full items-center gap-1.5 text-xs text-muted hover:text-fg"
+          :title="t('queue.fromWatchTitle', { name: item.watch.name })"
+        >
+          <CoverArt
+            :src="watchCover(item.watch)"
+            :name="item.watch.name"
+            :round="item.watch.kind === 'artist'"
+            :icon="item.watch.kind === 'artist' ? 'user' : 'playlist'"
+            rounded="rounded-[4px]"
+            :letter-size="8"
+            class="size-4 shrink-0"
+          />
+          <span class="truncate hover:underline">{{
+            t('queue.fromWatch', { name: item.watch.name })
+          }}</span>
+        </RouterLink>
         <template v-if="item.state === 'active'">
           <div class="mt-2 flex items-center gap-3">
             <UiProgress
@@ -61,9 +80,7 @@
           class="mt-1 flex items-start gap-1.5 text-xs text-danger"
         >
           <AppIcon name="alert" :size="14" class="mt-px" />
-          <span class="line-clamp-2">{{
-            item.message || t('queue.failedGeneric')
-          }}</span>
+          <span class="line-clamp-2">{{ failure }}</span>
         </p>
       </div>
 
@@ -78,7 +95,11 @@
           v-if="item.state === 'queued'"
           class="text-xs text-faint max-sm:hidden"
         >
-          {{ t('queue.statusQueued') }}
+          {{
+            queuePause.paused.value
+              ? t('queue.statusPaused')
+              : t('queue.statusQueued')
+          }}
         </span>
         <template v-if="item.state === 'done' && item.filename">
           <UiIconButton
@@ -105,6 +126,18 @@
           @click="dm.retry(song)"
         >
           {{ t('queue.retry') }}
+        </UiButton>
+        <UiButton
+          v-if="
+            auth.isAdmin.value &&
+            (item.state === 'failed' || item.state === 'active')
+          "
+          size="sm"
+          variant="secondary"
+          :disabled="suspending"
+          @click="suspendDownload"
+        >
+          {{ t('downloadPolicy.block') }}
         </UiButton>
         <UiIconButton
           icon="x"
@@ -144,6 +177,9 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import API from '/src/model/api'
+import { useAuth } from '/src/model/auth'
+import { useUi } from '/src/model/ui'
 import AppIcon from '../ui/AppIcon.vue'
 import CoverArt from '../ui/CoverArt.vue'
 import SourceBadge from '../ui/SourceBadge.vue'
@@ -152,11 +188,15 @@ import UiIconButton from '../ui/UiIconButton.vue'
 import UiProgress from '../ui/UiProgress.vue'
 import { useDownloadManager } from '/src/model/download'
 import { useLibrary } from '/src/model/library'
+import { useQueuePause } from '/src/model/queuePause'
 import { useTrackActions } from '/src/model/trackActions'
 // Display only: the job's `cover_url` is what its file gets.
 import { deezerImage } from '/src/lib/deezerImage'
 import { normalizeTrack } from '/src/lib/library'
 import { saveName } from '/src/lib/paths'
+import { watchCover } from '/src/lib/queueWatches'
+import { watchRouteFor } from '/src/lib/watchStats'
+import { classifyInput } from '/src/lib/input'
 import { useI18n } from '/src/i18n'
 
 const props = defineProps({
@@ -165,13 +205,56 @@ const props = defineProps({
 })
 
 const { t } = useI18n()
+// Codes the server sends for songs it won't download (download policy,
+// music trash) instead of a message.
+const FAILURE_CODES = {
+  download_excluded: 'downloadPolicy.blocked',
+  library_trash_excluded: 'trash.downloadBlocked',
+}
+const failure = computed(() => {
+  const message = props.item.message
+  if (FAILURE_CODES[message]) return t(FAILURE_CODES[message])
+  return message || t('queue.failedGeneric')
+})
+const auth = useAuth()
+const ui = useUi()
+const suspending = ref(false)
 const dm = useDownloadManager()
 const library = useLibrary()
 const actions = useTrackActions()
+const queuePause = useQueuePause()
 const override = ref('')
 const overrideError = ref('')
 
 const song = computed(() => props.item.song)
+async function suspendDownload() {
+  if (
+    !(await ui.confirm({
+      title: t('downloadPolicy.confirm'),
+      body: t('downloadPolicy.confirmHelp'),
+      confirmLabel: t('downloadPolicy.block'),
+    }))
+  )
+    return
+  const track = song.value || {}
+  suspending.value = true
+  try {
+    await API.excludeDownload({
+      song_id: String(track.song_id || ''),
+      name: String(track.name || ''),
+      artist: String(track.artist || ''),
+      artists: Array.isArray(track.artists) ? track.artists : [],
+      album_name: String(track.album_name || ''),
+      duration: Number(track.duration) || 0,
+    })
+    ui.toast(t('downloadPolicy.blocked'))
+    window.dispatchEvent(new Event('downtify-download-policy-changed'))
+  } catch {
+    ui.toast(t('downloadPolicy.error'), { kind: 'error' })
+  } finally {
+    suspending.value = false
+  }
+}
 const artists = computed(
   () =>
     (song.value.artists || []).join(', ') ||
@@ -192,14 +275,19 @@ function youtubeId(url) {
   return match ? match[1] : ''
 }
 
+// A YouTube video or a SoundCloud track to use as the audio.
 function useLink() {
-  const id = youtubeId(override.value)
-  if (!id) {
-    overrideError.value = t('queue.invalidYoutube')
+  const parsed = classifyInput(override.value)
+  const track = parsed.type === 'link' && parsed.kind === 'track'
+  if (track && parsed.source === 'soundcloud') {
+    dm.retryWithAudio(song.value, parsed.url, 'soundcloud')
+  } else if (track && parsed.source === 'youtube') {
+    dm.retryWithAudio(song.value, youtubeId(parsed.url))
+  } else {
+    overrideError.value = t('queue.invalidAudioLink')
     return
   }
   overrideError.value = ''
-  dm.retryWithAudio(song.value, id)
   override.value = ''
 }
 </script>

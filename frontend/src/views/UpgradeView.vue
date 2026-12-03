@@ -30,6 +30,84 @@
       {{ error }}
     </p>
 
+    <UiPanel
+      v-if="canScan && status.deemixAvailable"
+      :title="t('upgrade.deemixTitle')"
+    >
+      <UiSwitch
+        v-model="replaceAudio"
+        :label="t('upgrade.replaceAudio')"
+        :description="t('upgrade.replaceAudioHint')"
+      />
+      <UiSwitch
+        v-if="replaceAudio"
+        v-model="deleteOriginals"
+        class="mt-4"
+        :label="t('upgrade.deleteOriginals')"
+        :description="t('upgrade.deleteOriginalsHint')"
+      />
+    </UiPanel>
+    <UiPanel
+      v-if="canScan"
+      :title="t('upgrade.lyricsQuickTitle')"
+      :description="t('upgrade.lyricsQuickHint')"
+    >
+      <UiButton
+        variant="secondary"
+        icon="lyrics"
+        :loading="loading"
+        @click="scanForLyrics"
+      >
+        {{ t('upgrade.lyricsQuickButton') }}
+      </UiButton>
+    </UiPanel>
+    <UiPanel
+      v-if="canScan"
+      :title="t('upgrade.isrcQuickTitle')"
+      :description="t('upgrade.isrcQuickHint')"
+    >
+      <div class="flex flex-wrap gap-2">
+        <UiButton
+          variant="secondary"
+          icon="search"
+          :loading="loading"
+          @click="scanForIsrcs(true)"
+        >
+          {{ t('upgrade.isrcLookupButton') }}
+        </UiButton>
+        <UiButton
+          variant="secondary"
+          icon="tag"
+          :loading="loading"
+          @click="scanForIsrcs(false)"
+        >
+          {{ t('upgrade.isrcAddButton') }}
+        </UiButton>
+      </div>
+    </UiPanel>
+    <p v-if="status.finalizationError" role="alert" class="text-sm text-danger">
+      {{ status.finalizationError }}
+    </p>
+    <p
+      v-if="
+        status.replacements.prepared ||
+        status.replacements.linked ||
+        status.replacements.removed ||
+        status.replacements.retained
+      "
+      class="text-sm text-muted"
+    >
+      {{
+        t('upgrade.replacementProgress', {
+          pending:
+            (status.replacements.prepared || 0) +
+            (status.replacements.linked || 0),
+          removed: status.replacements.removed || 0,
+          kept: status.replacements.retained || 0,
+        })
+      }}
+    </p>
+
     <!-- Scanning -->
     <UiPanel v-if="isScanning" :title="t('upgrade.scanning')">
       <UiProgress :value="scan.pct" :indeterminate="!scan.total" :height="6" />
@@ -74,6 +152,25 @@
         </div>
       </dl>
       <p
+        v-if="lyricsRan"
+        class="mt-3 flex items-start gap-2 text-[13px] text-muted"
+      >
+        <AppIcon name="lyrics" :size="16" class="mt-0.5 shrink-0" />
+        {{
+          t('upgrade.lyricsOutcome', {
+            added: status.lyrics.added,
+            notFound: status.lyrics.notFound,
+            failed: status.lyrics.failed,
+          })
+        }}
+      </p>
+      <p
+        v-if="lyricsRan && summary.plainLyricsOnly"
+        class="mt-1 pl-6 text-[13px] text-muted"
+      >
+        {{ t('upgrade.lyricsPlainOnly', { count: summary.plainLyricsOnly }) }}
+      </p>
+      <p
         v-if="isRunning"
         class="mt-4 flex items-start gap-2 text-[13px] text-muted"
       >
@@ -103,7 +200,18 @@
               :description="t(`upgrade.${name}Hint`)"
               class="flex-1"
               @update:model-value="(on) => toggle(name, on)"
-            />
+            >
+              <span
+                v-if="name === 'lyrics' && summary.plainLyricsOnly"
+                class="mt-1 block text-[13px] text-muted"
+              >
+                {{
+                  t('upgrade.lyricsPlainOnly', {
+                    count: summary.plainLyricsOnly,
+                  })
+                }}
+              </span>
+            </UiSwitch>
             <UiBadge tone="accent">
               {{
                 t('upgrade.tracksAffected', {
@@ -170,19 +278,24 @@
         </p>
         <p class="flex items-start gap-2 text-[13px] text-pretty text-muted">
           <AppIcon name="info" :size="16" class="mt-0.5 shrink-0" />
-          {{ t('upgrade.audioNote') }}
+          {{
+            t(replaceAudio ? 'upgrade.replaceAudioHint' : 'upgrade.audioNote')
+          }}
         </p>
         <div class="flex flex-wrap items-center gap-3">
           <UiButton
             variant="primary"
             size="lg"
             icon="wand"
-            :disabled="!selected.length"
+            :disabled="!selected.length || replacementOptionsChanged"
             @click="start"
           >
             {{ t('upgrade.startCount', { count: willRun }) }}
           </UiButton>
-          <p v-if="!selected.length" class="text-[13px] text-muted">
+          <p v-if="replacementOptionsChanged" class="text-[13px] text-muted">
+            {{ t('upgrade.replacementRescan') }}
+          </p>
+          <p v-else-if="!selected.length" class="text-[13px] text-muted">
             {{ t('upgrade.pickSomething') }}
           </p>
         </div>
@@ -252,9 +365,25 @@
           <UiBadge :tone="toneFor(job)" :icon="iconFor(job)">
             {{ labelFor(job) }}
           </UiBadge>
+          <UiButton
+            v-if="
+              canScan &&
+              status.deemixAvailable &&
+              job.categories?.includes('audio') &&
+              ['skipped', 'failed'].includes(job.status)
+            "
+            variant="ghost"
+            @click="reviewJob = job"
+            >{{ t('upgrade.chooseRecording') }}</UiButton
+          >
         </li>
       </ul>
     </UiPanel>
+    <DeemixRecordingDialog
+      :job="reviewJob"
+      @close="reviewJob = null"
+      @choose="analyzeRecording"
+    />
   </div>
 </template>
 
@@ -270,6 +399,7 @@ import UiProgress from '/src/components/ui/UiProgress.vue'
 import UiSelect from '/src/components/ui/UiSelect.vue'
 import UiSwitch from '/src/components/ui/UiSwitch.vue'
 import PageHeader from '/src/components/library/PageHeader.vue'
+import DeemixRecordingDialog from '/src/components/library/DeemixRecordingDialog.vue'
 import { formatBytes } from '/src/lib/format'
 import { ARTWORK_SIZES } from '/src/lib/upgrade'
 import { useUpgrade } from '/src/model/upgrade'
@@ -307,16 +437,67 @@ const {
   canCancel,
 } = useUpgrade()
 
-const artworkMin = ref(600)
+const artworkMin = ref(1200)
 const artworkSource = ref('highest')
 const recheckDays = ref(30)
+const replaceAudio = ref(false)
+const deleteOriginals = ref(false)
+const reviewJob = ref(null)
+async function analyzeRecording({ file, id }) {
+  if (!canScan.value) return
+  reviewJob.value = null
+  return startScan({
+    replace_audio_deemix: true,
+    delete_replaced_audio: deleteOriginals.value,
+    files: [file],
+    deemix_recordings: { [file]: id },
+  })
+}
+const replacementOptionsChanged = computed(
+  () =>
+    replaceAudio.value !== Boolean(status.value.options.replace_audio_deemix) ||
+    (replaceAudio.value &&
+      deleteOriginals.value !==
+        Boolean(status.value.options.delete_replaced_audio))
+)
 
 const runScan = () =>
   startScan({
+    replace_audio_deemix: replaceAudio.value,
+    delete_replaced_audio: replaceAudio.value && deleteOriginals.value,
     artwork_min_px: artworkMin.value,
     artwork_source: artworkSource.value,
     recheck_days: recheckDays.value,
   })
+
+// Scan, then look lyrics up for the tracks without them at once: the
+// other categories are left for another run.
+const scanForLyrics = () =>
+  startScan({
+    artwork_min_px: artworkMin.value,
+    artwork_source: artworkSource.value,
+    recheck_days: recheckDays.value,
+    categories: ['lyrics'],
+    start_after_scan: true,
+  })
+
+// ISRCs for older files: a scan of the ISRC tag alone, then at once the
+// lookups. *lookupOnly* lists the codes it would add and writes nothing.
+const scanForIsrcs = (lookupOnly) =>
+  startScan({
+    recheck_days: recheckDays.value,
+    categories: lookupOnly ? ['isrc', 'isrc_lookup'] : ['isrc'],
+    start_after_scan: true,
+  })
+
+const lyricsRan = computed(
+  () =>
+    (status.value.run?.categories || []).includes('lyrics') &&
+    status.value.lyrics.added +
+      status.value.lyrics.notFound +
+      status.value.lyrics.failed >
+      0
+)
 
 // "Nothing to upgrade" when everything was simply checked recently is a
 // dead end without a way past the memory.
@@ -333,6 +514,8 @@ watch(
   () => status.value.options,
   (options) => {
     if (!options) return
+    replaceAudio.value = Boolean(options.replace_audio_deemix)
+    deleteOriginals.value = Boolean(options.delete_replaced_audio)
     if (options.artwork_min_px) artworkMin.value = options.artwork_min_px
     if (options.artwork_source) artworkSource.value = options.artwork_source
     if (typeof options.recheck_days === 'number') {

@@ -88,14 +88,19 @@ async def _sign_out_user(user_id: int, keep_session: str = '') -> None:
 
 @router.get('/api/me')
 def get_me(request: Request) -> dict[str, Any]:
-    """``{user, preferences}`` for whoever is signed in (a browser or a
-    paired app)."""
+    """``{user, preferences, playlist_sharing}`` for whoever is signed
+    in (a browser or a paired app); ``playlist_sharing`` is whether the
+    admin lets users share playlists."""
 
     me = _me(request)
     user = _users().get(me.user_id)
     if user is None:
         raise HTTPException(status_code=401, detail='Sign in required')
-    return {'user': user, 'preferences': _users().preferences(me.user_id)}
+    return {
+        'user': user,
+        'preferences': _users().preferences(me.user_id),
+        'playlist_sharing': api.sharing_enabled(),
+    }
 
 
 @router.patch('/api/me')
@@ -156,7 +161,8 @@ async def change_my_password(request: Request) -> dict[str, Any]:
     except UserError as exc:
         raise _bad(exc) from exc
     await api.log_activity(request, 'password_changed', me.username)
-    return {'user': _users().get(me.user_id)}
+    user = await asyncio.to_thread(_users().get, me.user_id)
+    return {'user': user}
 
 
 @router.get('/api/me/preferences')
@@ -166,7 +172,8 @@ def get_my_preferences(request: Request) -> dict[str, Any]:
 
 @router.put('/api/me/preferences')
 async def set_my_preferences(request: Request) -> dict[str, Any]:
-    """Merge ``{theme, locale, show_lyrics, search_albums}`` (any of them)
+    """Merge ``{theme, locale, show_lyrics, search_albums,
+    show_public_playlists}`` (any of them)
     into your preferences; the result. Yours only - nobody else's
     Downtify changes."""
 
@@ -244,7 +251,7 @@ async def update_user(user_id: int, request: Request) -> dict[str, Any]:
     _accounts_on()
     me = _me(request)
     payload = await _json(request)
-    before = _users().get(user_id)
+    before = await asyncio.to_thread(_users().get, user_id)
     if before is None:
         raise HTTPException(status_code=404, detail='User not found')
     try:
@@ -276,7 +283,8 @@ async def update_user(user_id: int, request: Request) -> dict[str, Any]:
         await api.log_activity(
             request, 'user_updated', user['username'], changes
         )
-    return _users().get(user_id) or user
+    found = await asyncio.to_thread(_users().get, user_id)
+    return found or user
 
 
 @router.delete('/api/users/{user_id}')
@@ -405,6 +413,8 @@ def _forget_user_library(user_id: int) -> None:
             api.state.likes.remove_user(user_id)
         if api.state.manual_playlist_owners is not None:
             api.state.manual_playlist_owners.remove_user(user_id)
+        if api.state.playlist_shares is not None:
+            api.state.playlist_shares.remove_user(user_id)
         if api.state.podcasts is not None:
             api.state.podcasts.remove_user(user_id)
         if api.state.discover is not None:

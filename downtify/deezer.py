@@ -41,6 +41,7 @@ import httpx
 from loguru import logger
 
 from . import providers
+from .album_artist import album_artist_fields
 from .file_naming import file_name_key, title_key
 
 _SEARCH_URL = 'https://api.deezer.com/search/artist'
@@ -494,6 +495,62 @@ def find_track_preview(
     return matches[0][1]
 
 
+def find_track_cover(artist: str, title: str, px: int) -> str:
+    """The cover of the release Deezer has *artist*'s *title* on, at the
+    smallest of Deezer's sizes that reaches *px* (its largest, 1000px,
+    when none does), or ``""``.
+
+    Matched like :func:`find_track_preview`: the row's artist must be
+    *artist* and its title *title*, ignoring ``(Live)``-style suffixes,
+    so another song's cover is never taken. Raises :class:`ValueError`
+    when Deezer didn't really answer.
+    """
+
+    wanted_artist = file_name_key(artist)
+    wanted_title = title_key(title)
+    if not wanted_artist or not wanted_title:
+        return ''
+    try:
+        resp = httpx.get(
+            _TRACK_SEARCH_URL,
+            params={'q': f'{artist} {title}', 'limit': 25},
+            timeout=_TIMEOUT,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+    except Exception as exc:
+        logger.opt(exception=True).debug('Deezer track search failed')
+        raise ValueError('Could not reach Deezer') from exc
+    if not isinstance(data, dict) or data.get('error'):
+        raise ValueError('Deezer refused the request')
+    for row in data.get('data') or []:
+        if not isinstance(row, dict):
+            continue
+        row_artist = str((row.get('artist') or {}).get('name') or '')
+        if file_name_key(row_artist) != wanted_artist:
+            continue
+        titles = {
+            title_key(row.get('title')),
+            title_key(row.get('title_short')),
+        }
+        if wanted_title not in titles:
+            continue
+        album = row.get('album') or {}
+        if not isinstance(album, dict):
+            continue
+        largest = ''
+        for suffix, pixels in _COVER_SIZES:
+            url = str(album.get(f'cover_{suffix}') or '')
+            if not url:
+                continue
+            largest = url
+            if pixels >= px:
+                return url
+        if largest:
+            return largest
+    return ''
+
+
 def fetch_artist_full(artist_id: str, lang: str) -> dict[str, Any]:
     """Bio, social links and related-artist names for a Deezer artist id.
 
@@ -788,8 +845,19 @@ def parse_deezer_url(url: str) -> Optional[tuple[str, str]]:
     return match.group(1).lower(), match.group(2)
 
 
+class DeezerRefused(ValueError):
+    """A 200 reply carrying an ``error`` object, with Deezer's error code
+    (4 quota, 700 busy, 800 no data; 0 when it sent none)."""
+
+    def __init__(self, message: str, code: int = 0) -> None:
+        super().__init__(message)
+        self.code = code
+
+
 def _get_json(url: str, **params: Any) -> dict[str, Any]:
     """A Deezer REST GET, or raise :class:`ValueError`.
+
+    A refusal raises :class:`DeezerRefused` (a ``ValueError``).
 
     Same "HTTP 200 but an ``error`` object instead of data" trap as
     :func:`_search_rows` - an invalid id, a rate limit, all read this
@@ -807,7 +875,12 @@ def _get_json(url: str, **params: Any) -> dict[str, Any]:
         raise ValueError('Deezer sent an unexpected answer')
     if data.get('error'):
         logger.debug('Deezer refused {}: {}', url, data['error'])
-        raise ValueError('Deezer refused the request')
+        error = data['error']
+        code = error.get('code') if isinstance(error, dict) else 0
+        raise DeezerRefused(
+            'Deezer refused the request',
+            code if isinstance(code, int) else 0,
+        )
     return data
 
 
@@ -909,11 +982,41 @@ def _song_from_full_track(
         'release_date': rd,
         'source': 'deezer',
     }
+    if 'contributors' not in row:
+        # An album/playlist tracklist row names only the lead artist; the
+        # guests are read from the track itself before it's downloaded
+        # (see enrich_track_from_deezer_if_sparse).
+        song['artists_unverified'] = True
     if track_number:
         song['track_number'] = track_number
     if album_track_total:
         song['album_track_total'] = album_track_total
     return song
+
+
+def enrich_track_from_deezer_if_sparse(song: dict[str, Any]) -> dict[str, Any]:
+    """*song* with every credited artist, for a Deezer album or playlist
+    row that only named its lead artist (``artists_unverified``) - one
+    request for the track itself, made when it is downloaded rather than
+    for every row of an album when it is opened. Anything else, or a
+    failed request, is returned as it is."""
+
+    if song.get('source') != 'deezer' or not song.get('artists_unverified'):
+        return song
+    track_id = str(song.get('song_id') or '').removeprefix('deezer-')
+    if not track_id.isdigit():
+        return song
+    try:
+        row = _get_json(f'https://api.deezer.com/track/{track_id}')
+    except ValueError:
+        logger.debug('Deezer artists lookup failed for {}', track_id)
+        return song
+    artists = _artists_from_track_row(row)
+    if not artists:
+        return song
+    enriched = {**song, 'artists': artists}
+    enriched.pop('artists_unverified', None)
+    return enriched
 
 
 def track_from_id(track_id: str) -> dict[str, Any]:
@@ -930,7 +1033,40 @@ def track_from_id(track_id: str) -> dict[str, Any]:
     )
     if song is None:
         raise ValueError('Deezer track has no title or artist')
+    song.update(_album_artist_of_track(row))
     return song
+
+
+def _album_artist_fields(album: dict[str, Any]) -> dict[str, Any]:
+    """``album_artist`` (and ``compilation``) fields from a Deezer album
+    resource's ``artist`` - matched by id, since Deezer localizes the
+    "Various Artists" name ("Vários intérpretes")."""
+
+    artist = (
+        album.get('artist') if isinstance(album.get('artist'), dict) else {}
+    )
+    return album_artist_fields(
+        artist.get('name'), artist_id=str(artist.get('id') or '')
+    )
+
+
+def _album_artist_of_track(row: dict[str, Any]) -> dict[str, Any]:
+    """The album artist of a track resource's album, which the track
+    resource itself doesn't carry - one more request; ``{}`` (so the
+    track's first artist is used) when it fails."""
+
+    album = row.get('album') if isinstance(row.get('album'), dict) else {}
+    album_id = album.get('id')
+    if not album_id:
+        return {}
+    try:
+        payload = _get_json(f'https://api.deezer.com/album/{album_id}')
+    except ValueError:
+        logger.opt(exception=True).debug(
+            'Deezer album lookup failed for {}', album_id
+        )
+        return {}
+    return _album_artist_fields(payload)
 
 
 def _paginate_tracks(first_page: dict[str, Any]) -> list[dict[str, Any]]:
@@ -964,12 +1100,44 @@ def album_from_id(album_id: str) -> list[dict[str, Any]]:
     return _album_songs(_get_json(f'https://api.deezer.com/album/{album_id}'))
 
 
+def album_credits_from_id(
+    album_id: str,
+) -> tuple[str, list[str], list[dict[str, Any]]]:
+    """``(album_artist, main_artists, songs)`` for a Deezer album - its
+    tracks as :func:`album_from_id` lists them, plus whom the release is
+    credited to, in the same single request: the album artist and every
+    contributor Deezer gives the ``Main`` role (a joint album's second
+    artist; also, often, the guest of a "feat." single).
+
+    Raises :class:`ValueError` when the id doesn't resolve or the
+    request fails.
+    """
+
+    payload = _get_json(f'https://api.deezer.com/album/{album_id}')
+    artist = (
+        payload.get('artist')
+        if isinstance(payload.get('artist'), dict)
+        else {}
+    )
+    main = [
+        str(row.get('name') or '').strip()
+        for row in payload.get('contributors') or []
+        if isinstance(row, dict) and row.get('role') == 'Main'
+    ]
+    return (
+        str(artist.get('name') or '').strip(),
+        [name for name in main if name],
+        _album_songs(payload),
+    )
+
+
 def _album_songs(payload: dict[str, Any]) -> list[dict[str, Any]]:
     """Every track of an already-fetched ``GET /album/{id}`` response -
     see :func:`album_from_id`."""
 
     rows = _paginate_tracks(payload.get('tracks') or {})
     release_date = str(payload.get('release_date') or '').strip()
+    album_fields = _album_artist_fields(payload)
     total = len(rows)
     songs: list[dict[str, Any]] = []
     for index, row in enumerate(rows):
@@ -982,7 +1150,7 @@ def _album_songs(payload: dict[str, Any]) -> list[dict[str, Any]]:
             release_date=release_date,
         )
         if song:
-            songs.append(song)
+            songs.append({**song, **album_fields})
     return songs
 
 
@@ -1003,6 +1171,15 @@ def playlist_info_and_tracks(
     request fails.
     """
 
+    name, _cover, songs = playlist_page_from_id(playlist_id)
+    return name, songs
+
+
+def playlist_page_from_id(
+    playlist_id: str,
+) -> tuple[str, str, list[dict[str, Any]]]:
+    """Name, official image and tracks from one playlist response."""
+
     payload = _get_json(f'https://api.deezer.com/playlist/{playlist_id}')
     name = str(payload.get('title') or '').strip() or str(playlist_id)
     rows = _paginate_tracks(payload.get('tracks') or {})
@@ -1013,7 +1190,7 @@ def playlist_info_and_tracks(
         song = _song_from_full_track(row)
         if song:
             songs.append(song)
-    return name, songs
+    return name, _cover_from_images(payload, prefix='picture'), songs
 
 
 def playlist_cover_url_from_id(playlist_id: str) -> str:
@@ -1064,6 +1241,8 @@ def _artist_release_row(
         'artist': artist_name,
         'cover_url': _cover_from_images(row),
         'year': _year_from_release_date(row.get('release_date')),
+        # Its day: one in the future is announced, not out yet.
+        'release_date': str(row.get('release_date') or '').strip(),
         'explicit': bool(row.get('explicit_lyrics')),
         'url': str(row.get('link') or ''),
         'source': 'deezer',

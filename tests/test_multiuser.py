@@ -1,15 +1,16 @@
-"""Per-user libraries: ownership, scoped likes/playlists/queue/feeds.
+"""Multi-user: shared library, ownership, scoped likes/playlists/queue/feeds.
 
-A ``user`` sees only tracks they asked to download (one file on disk,
-one ownership row each - see ``downtify/track_owners.py``); an
-``admin`` sees everything. Offline.
+The library is shared - a ``user`` browses every track anyone downloaded
+minus what an admin hid (see ``tests/test_library_visibility.py``). What
+stays per user: likes, playlists, batches and queue jobs, and who may
+delete a file (one file on disk, one ownership row per asker - see
+``downtify/track_owners.py``); an ``admin`` sees everything. Offline.
 """
 
 from __future__ import annotations
 
 import asyncio
 import json
-import sqlite3
 import threading
 from pathlib import Path
 from typing import Any
@@ -21,10 +22,12 @@ from starlette.requests import Request
 
 from downtify import account_routes, api
 from downtify.auth import Principal
+from downtify.db.core import Database
 from downtify.discover import DiscoverStore, artist_key
 from downtify.downloader import Downloader
 from downtify.library_cache_keys import file_content_key_from_name_and_size
 from downtify.library_sync import LibrarySync
+from downtify.library_visibility import LibraryVisibility
 from downtify.likes import LikedTracks, sync_liked_playlist
 from downtify.monitor import (
     LibraryStores,
@@ -42,6 +45,7 @@ from downtify.traffic import (
     TrafficMiddleware,
 )
 from downtify.users import UserStore
+from tests.db.helpers import execute
 
 
 def _principal(
@@ -163,21 +167,25 @@ def test_clearing_is_scoped(tmp_path):
 
 def test_legacy_hearts_read_as_admin_made(tmp_path):
     db = tmp_path / 'lib.db'
-    with sqlite3.connect(str(db)) as conn:
-        conn.execute("""
-            CREATE TABLE liked_tracks (
-                stored_path TEXT PRIMARY KEY,
-                content_key TEXT NOT NULL DEFAULT '',
-                title TEXT NOT NULL DEFAULT '',
-                artist TEXT NOT NULL DEFAULT '',
-                duration REAL NOT NULL DEFAULT 0,
-                liked_at TEXT NOT NULL
-            )
-        """)
-        conn.execute(
-            "INSERT INTO liked_tracks VALUES ('a.mp3', '', 'A', 'X', 200, "
-            "'2024-01-01T00:00:00')"
+    seed = Database.sqlite(str(db))
+    execute(
+        seed,
+        """
+        CREATE TABLE liked_tracks (
+            stored_path TEXT PRIMARY KEY,
+            content_key TEXT NOT NULL DEFAULT '',
+            title TEXT NOT NULL DEFAULT '',
+            artist TEXT NOT NULL DEFAULT '',
+            duration REAL NOT NULL DEFAULT 0,
+            liked_at TEXT NOT NULL
         )
+    """,
+    )
+    execute(
+        seed,
+        "INSERT INTO liked_tracks VALUES ('a.mp3', '', 'A', 'X', 200, "
+        "'2024-01-01T00:00:00')",
+    )
     store = LikedTracks(db)
 
     assert store.paths() == ['a.mp3']
@@ -341,14 +349,21 @@ def test_promotion_shows_everything_without_losing_rows(monkeypatch, tmp_path):
         'state': {'principal': _principal(5, 'admin', 'maria')},
     })
 
-    # As a user: only their own track.
+    hidden = LibraryVisibility(tmp_path / 'lib.db')
+    hidden.hide('track', _key('b.mp3'), path='b.mp3')
+    monkeypatch.setattr(api.state, 'library_visibility', hidden)
+
+    # As a user: the shared library minus what an admin hid.
     assert [
         e['file'] for e in api._filter_entries_for(entries, user_request)
     ] == ['a.mp3']
-    # Promoted to admin: the whole library, same rows underneath.
-    assert api._filter_entries_for(entries, admin_request) == entries
+    # Promoted to admin: the whole library, hidden rows marked.
+    promoted = api._filter_entries_for(entries, admin_request)
+    assert [e['file'] for e in promoted] == ['a.mp3', 'b.mp3']
+    assert promoted[1]['hidden_by'] == 'track'
+    assert 'hidden_by' not in promoted[0]
     assert api._filter_playlists_for([], admin_request) == []
-    # Demoted back: only their own again, nothing was dropped.
+    # Demoted back: hidden again, nothing was dropped.
     assert [
         e['file'] for e in api._filter_entries_for(entries, user_request)
     ] == ['a.mp3']
@@ -511,14 +526,16 @@ def _wired_state(monkeypatch, tmp_path, owners: dict[str, int]) -> None:
     monkeypatch.setattr(api.state, 'track_owners', store)
 
 
-def test_entries_keep_only_owned_files(monkeypatch, tmp_path):
+def test_entries_are_shared_between_users(monkeypatch, tmp_path):
     _wired_state(monkeypatch, tmp_path, {_key('a.mp3'): 5})
     entries = [_entry('a.mp3'), _entry('b.mp3')]
 
-    mine = api._filter_entries_for(entries, _request(5))
-    assert [e['file'] for e in mine] == ['a.mp3']
-    assert api._filter_entries_for(entries, _request(7)) == []
+    # Whoever downloaded it, every signed-in user browses both files.
+    for user_id in (5, 7):
+        seen = api._filter_entries_for(entries, _request(user_id))
+        assert [e['file'] for e in seen] == ['a.mp3', 'b.mp3']
     assert api._filter_entries_for(entries, _admin_request()) == entries
+    # Without an identity there is nothing to show.
     assert api._filter_entries_for(entries, _request()) == []
 
 
@@ -613,10 +630,17 @@ def test_playlist_listing_is_scoped_with_a_personal_liked(
     assert liked['files'] == ['a.mp3']
     assert not liked['cover']
 
-    assert api._filter_playlists_for(found, _request(7)) == [
-        p for p in found if p['name'] == 'Theirs'
+    theirs = api._filter_playlists_for(found, _request(7))
+    assert [p['name'] for p in theirs] == ['Theirs']
+    assert theirs[0]['mine'] is True
+    assert theirs[0]['owner_id'] == 7
+    everything = api._filter_playlists_for(found, _admin_request())
+    assert [p['name'] for p in everything] == [
+        'Downtify Liked Songs',
+        'Mine',
+        'My Mix',
+        'Theirs',
     ]
-    assert api._filter_playlists_for(found, _admin_request()) == found
 
 
 # ── first-start backfill ─────────────────────────────────────────────
@@ -960,8 +984,10 @@ def test_podcast_endpoints_scope_shows_to_their_owner(monkeypatch, tmp_path):
 
 
 def _legacy_monitor_db(path: Path):
-    conn = sqlite3.connect(str(path))
-    conn.execute("""
+    seed = Database.sqlite(str(path))
+    execute(
+        seed,
+        """
         CREATE TABLE monitored_playlists (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             spotify_id TEXT NOT NULL UNIQUE,
@@ -973,13 +999,13 @@ def _legacy_monitor_db(path: Path):
             last_track_count INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
         )
-    """)
-    conn.execute(
-        'INSERT INTO monitored_playlists (spotify_id, name, url, created_at)'
-        " VALUES ('sid-1', 'Mix', 'https://x/1', '2024-01-01')"
+    """,
     )
-    conn.commit()
-    conn.close()
+    execute(
+        seed,
+        'INSERT INTO monitored_playlists (spotify_id, name, url, created_at)'
+        " VALUES ('sid-1', 'Mix', 'https://x/1', '2024-01-01')",
+    )
     return PlaylistMonitorDB(path)
 
 
@@ -995,8 +1021,10 @@ def test_legacy_watches_migrate_and_allow_same_url_twice(tmp_path):
 
 def test_legacy_podcasts_migrate_to_per_user(tmp_path):
     db = tmp_path / 'lib.db'
-    conn = sqlite3.connect(str(db))
-    conn.execute("""
+    seed = Database.sqlite(str(db))
+    execute(
+        seed,
+        """
         CREATE TABLE podcast_shows (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             feed_url TEXT NOT NULL UNIQUE,
@@ -1009,13 +1037,17 @@ def test_legacy_podcasts_migrate_to_per_user(tmp_path):
             retention INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL
         )
-    """)
-    conn.execute(
+    """,
+    )
+    execute(
+        seed,
         'INSERT INTO podcast_shows (feed_url, name, folder_name, created_at)'
         " VALUES ('https://example.com/feed.xml', 'Show', 'Show',"
-        " '2024-01-01')"
+        " '2024-01-01')",
     )
-    conn.execute("""
+    execute(
+        seed,
+        """
         CREATE TABLE podcast_episodes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             show_id INTEGER NOT NULL,
@@ -1033,17 +1065,19 @@ def test_legacy_podcasts_migrate_to_per_user(tmp_path):
             dismissed INTEGER NOT NULL DEFAULT 0,
             UNIQUE(show_id, guid)
         )
-    """)
-    conn.execute("""
+    """,
+    )
+    execute(
+        seed,
+        """
         CREATE TABLE podcast_playback (
             episode_id INTEGER PRIMARY KEY,
             position_seconds REAL NOT NULL DEFAULT 0,
             played INTEGER NOT NULL DEFAULT 0,
             updated_at TEXT NOT NULL
         )
-    """)
-    conn.commit()
-    conn.close()
+    """,
+    )
 
     store = PodcastStore(db)
     shows = store.list_shows()
@@ -1056,28 +1090,33 @@ def test_legacy_podcasts_migrate_to_per_user(tmp_path):
 
 def test_legacy_discover_history_migrates_to_per_user(tmp_path):
     db = tmp_path / 'lib.db'
-    conn = sqlite3.connect(str(db))
-    conn.execute("""
+    seed = Database.sqlite(str(db))
+    execute(
+        seed,
+        """
         CREATE TABLE discover_listens (
             artist_key TEXT PRIMARY KEY,
             name TEXT NOT NULL,
             plays INTEGER NOT NULL DEFAULT 0,
             last_played TEXT NOT NULL
         )
-    """)
-    conn.execute(
-        "INSERT INTO discover_listens VALUES ('daft punk', 'Daft Punk', 3,"
-        " '2024-01-01')"
+    """,
     )
-    conn.execute("""
+    execute(
+        seed,
+        "INSERT INTO discover_listens VALUES ('daft punk', 'Daft Punk', 3,"
+        " '2024-01-01')",
+    )
+    execute(
+        seed,
+        """
         CREATE TABLE discover_blocked (
             artist_key TEXT PRIMARY KEY,
             name TEXT NOT NULL,
             blocked_at TEXT NOT NULL
         )
-    """)
-    conn.commit()
-    conn.close()
+    """,
+    )
 
     store = DiscoverStore(db)
     assert [row['plays'] for row in store.listens(0)] == [3]

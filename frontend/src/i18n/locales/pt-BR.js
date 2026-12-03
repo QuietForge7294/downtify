@@ -1,6 +1,274 @@
 export default {
+  artistSuggestions: {
+    title: 'Artistas para seguir',
+    listening: 'Com base no que você ouve',
+    library: 'Com base na sua biblioteca',
+    listeningHelp:
+      'Os artistas que você mais ouve. Audições recentes contam mais: o peso de cada uma cai pela metade a cada {days} dias.',
+    libraryHelp:
+      'Os artistas com mais faixas, depois mais álbuns, na sua biblioteca.',
+    listens: { one: '{count} audição', other: '{count} audições' },
+    tracks: { one: '{count} faixa', other: '{count} faixas' },
+    albums: { one: '{count} álbum', other: '{count} álbuns' },
+    follow: 'Seguir',
+    more: 'Mostrar mais',
+    loading: 'Carregando sugestões…',
+    empty: 'Nenhum outro artista para sugerir por enquanto.',
+    failed: 'Não foi possível carregar as sugestões.',
+    retry: 'Tentar de novo',
+    choose: 'Qual artista é {name}?',
+    chooseHelp:
+      'Mais de um artista do YouTube Music pode ser {name}. Compare as fotos ou abra os perfis e siga o certo.',
+    notFound:
+      'Nenhum artista chamado {name} foi encontrado no YouTube Music. Cole o link do artista.',
+    lookupFailed:
+      'A busca de artistas não está disponível. Você ainda pode colar um link.',
+    followProfile: 'Seguir este artista',
+    inspect: 'Abrir no YouTube Music',
+    manual: 'Colar um link',
+    cancel: 'Cancelar',
+  },
+  trash: {
+    title: 'Lixeira',
+    subtitle:
+      'Músicas tiradas da biblioteca, guardadas por {days} dias depois de movidas. Restaure-as até lá.',
+    adminOnly: 'Só administradores podem ver isto',
+    adminOnlyHint:
+      'Peça a um administrador deste servidor para restaurar uma música.',
+    off: 'A lixeira está desligada',
+    offHint:
+      'Neste servidor as músicas são excluídas de vez. A lixeira é ligada na configuração do servidor (DOWNTIFY_TRASH).',
+    inTrash: 'Na lixeira',
+    exclusions: 'Fora dos downloads',
+    search: 'Buscar na lixeira',
+    restoreSelected: {
+      one: 'Restaurar {count} música',
+      other: 'Restaurar {count} músicas',
+    },
+    summary: {
+      one: '{count} música · {size}',
+      other: '{count} músicas · {size}',
+    },
+    empty: 'A lixeira está vazia',
+    emptyHint:
+      'As músicas movidas da biblioteca para a lixeira aparecem aqui até expirarem.',
+    noMatch: 'Nada na lixeira corresponde',
+    select: 'Selecionar “{title}”',
+    keptUntil: 'Guardada até {date}',
+    restore: 'Restaurar',
+    retry: 'Tentar de novo',
+    previous: 'Anterior',
+    next: 'Próxima',
+    exclusionsHint:
+      'Músicas cujo prazo na lixeira acabou. Os downloads automáticos (Monitor de Playlists, acompanhamentos) continuam pulando-as até você liberar de novo.',
+    exclusionsEmpty: 'Nada está fora dos downloads',
+    allowDownload: 'Liberar downloads',
+    allowTitle: 'Liberar “{title}” para ser baixada de novo?',
+    allowBody:
+      'Os downloads automáticos podem baixá-la outra vez. Nada é baixado agora.',
+    move: 'Mover para a lixeira',
+    preparing: 'Verificando os arquivos…',
+    confirmTitle: {
+      one: 'Mover {count} música para a lixeira?',
+      other: 'Mover {count} músicas para a lixeira?',
+    },
+    confirmBody:
+      'Só estes arquivos são movidos, com seus arquivos de letra. Eles saem da biblioteca para todos e podem ser restaurados por {days} dias. Playlists e curtidas voltam com eles, e os downloads automáticos os pulam enquanto isso.',
+    confirmMore: {
+      one: 'e mais {count}',
+      other: 'e mais {count}',
+    },
+    pending: {
+      one: 'Movendo {count} música para a lixeira',
+      other: 'Movendo {count} músicas para a lixeira',
+    },
+    downloadBlocked:
+      'Na lixeira de músicas: um administrador precisa liberar de novo.',
+    states: {
+      preview: 'Aguardando confirmação',
+      pending: 'Aguardando para mover',
+      moving: 'Movendo',
+      trashed: 'Na lixeira',
+      restore_pending: 'Aguardando para restaurar',
+      restoring: 'Restaurando',
+      restored: 'Restaurada',
+      purging: 'Expirando',
+      purged: 'Expirada',
+      error: 'Parada — arquivos mantidos',
+    },
+    errors: {
+      unavailable: 'A lixeira não está disponível agora. Nada foi movido.',
+      admin_required: 'Só um administrador pode usar a lixeira.',
+      admin_access_revoked: 'A conta que pediu não é mais administradora.',
+      atomic_move_unsupported:
+        'Este armazenamento não consegue mover arquivos com segurança. Nada foi movido.',
+      confirmation_expired:
+        'A verificação expirou. Escolha as músicas de novo.',
+      confirmation_invalid:
+        'Esta confirmação não é da sua conta ou da sua seleção.',
+      file_changed:
+        'O arquivo mudou depois de verificado. Ele ficou onde estava; escolha-o de novo.',
+      file_changed_during_move:
+        'O arquivo mudou enquanto era movido. Ele fica na lixeira para você conferir.',
+      file_missing:
+        'Falta um arquivo. Confira o armazenamento e tente de novo.',
+      filesystem_unavailable:
+        'O armazenamento não está disponível. Confira-o e tente de novo.',
+      identity_uncertain:
+        'As tags desta música são insuficientes para mantê-la fora dos downloads automáticos. Nada foi movido.',
+      invalid_path: 'Este arquivo está fora das pastas cobertas pela lixeira.',
+      invalid_selection: 'Escolha entre 1 e 200 músicas.',
+      item_not_found: 'Esta música não está mais na biblioteca.',
+      library_task_active:
+        'A melhoria da biblioteca está rodando. Espere ou pause-a antes.',
+      nas_marker_changed:
+        'O armazenamento não é o que a lixeira espera. Nada foi movido.',
+      nas_marker_missing:
+        'O armazenamento esperado não está montado. Nada foi movido.',
+      operation_already_pending: 'Esta música já está a caminho.',
+      operation_in_progress:
+        'A movimentação ainda está rodando. Espere antes de restaurar.',
+      operation_not_complete: 'Espere a etapa atual terminar.',
+      preview_busy: 'Outra verificação está rodando. Espere ela terminar.',
+      preview_unavailable:
+        'A verificação foi interrompida. Escolha as músicas de novo.',
+      restore_collision:
+        'Já existe outro arquivo lá. Nada foi sobrescrito; a música continua na lixeira.',
+      retention_expired: 'O prazo dela na lixeira acabou.',
+      root_unavailable: 'A pasta de músicas não está disponível.',
+      track_is_playing: 'Alguém está tocando esta música. Pause-a antes.',
+      trash_file_changed: 'A cópia na lixeira mudou. Ela não será excluída.',
+      trash_file_missing: 'Falta um arquivo na lixeira.',
+      trash_ignore_invalid:
+        'O arquivo .ignore da pasta da lixeira não está vazio. Nada foi movido.',
+      trash_not_configured: 'A lixeira está desligada neste servidor.',
+      trash_permissions_unsafe:
+        'Outros podem ler a pasta da lixeira. Confira as permissões dela.',
+      unsafe_symlink: 'O caminho tem um link simbólico, por isso não é tocado.',
+      unsupported_collection:
+        'A pasta desta música não é coberta pela lixeira.',
+      unsupported_lyrics_location:
+        'A pasta de letras não é coberta pela lixeira. Nada foi movido.',
+    },
+  },
+  downloadPolicy: {
+    block: 'Stop downloading',
+    blocked: 'Downloads suspended for this track.',
+    confirm: 'Suspend downloads for this track?',
+    confirmHelp:
+      'New attempts will be blocked. A shared transfer already started may finish. Existing files will not be deleted.',
+    exclusions: 'Suspended tracks',
+    empty: 'No suspended tracks.',
+    resume: 'Allow again',
+    timeout: 'Attempt time limit reached',
+    manual: 'Suspended manually',
+    error: 'Could not change the suspension.',
+    alreadyActive: 'An attempt for this track is already in progress.',
+    budget: 'Cumulative attempt limit',
+    budgetHelp:
+      'Automatically suspend a track after this cumulative attempt time. Time between attempts is excluded. 0 disables the limit.',
+  },
+  playlistNames: { restore: 'Restore source name' },
+  libraryOnly: {
+    title: 'Library-only mode',
+    active: 'Only music in your server library is available.',
+    enable: 'Use only the library',
+    hint: 'Search and similar tracks use your library. External music, previews, downloads and automatic watches are disabled.',
+    serverHint:
+      'Applies to all accounts, browsers and Android clients. Wait for external work to finish before enabling it. The phone still needs access to the server unless tracks are downloaded.',
+    empty: 'No matching tracks in the accessible library.',
+    similar:
+      'Similar tracks from saved library tags. No external provider is contacted.',
+  },
+  playlistFavorites: {
+    title: 'Playlists favoritas',
+    add: 'Adicionar playlist aos favoritos',
+    remove: 'Remover playlist dos favoritos',
+  },
+  normalization: {
+    level: 'Nível de volume',
+    levelNormal: 'Normal',
+    levelLouder: 'Mais alto',
+    levelMaximum: 'Máximo',
+    levelHint:
+      'O volume aumenta dentro dos limites medidos de cada faixa. Os arquivos não mudam.',
+    title: 'Normalização de volume',
+    hint: 'Toque todas as músicas com volume parecido, sem alterar seus arquivos de áudio.',
+    enable: 'Normalizar o volume da reprodução',
+    enableHint:
+      'Usa o volume medido de cada música, aumenta no máximo 12 dB e evita que os picos distorçam. Músicas ainda não medidas tocam no volume original.',
+    analysisHint:
+      'A análise lê cada música uma vez, em segundo plano; as próximas só medem arquivos novos ou alterados. Ela nunca começa sozinha, nem depois de reiniciar.',
+    progress: '{done} / {total} analisadas · {failed} com falha',
+    analyze: 'Analisar biblioteca',
+    pause: 'Pausar análise',
+    resume: 'Retomar análise',
+    pausing: 'Terminando os arquivos atuais antes de pausar…',
+    states: {
+      ready: 'Volume medido aplicado à música atual.',
+      silent: 'Música silenciosa: volume original mantido.',
+      unanalysed: 'Esta música ainda não foi medida: volume original mantido.',
+      unavailable: 'Normalização indisponível: volume original mantido.',
+    },
+  },
+  externalPlaylistImport: {
+    open: 'Import folder playlists',
+    title: 'Playlists in your music folders',
+    hint: 'Select the playlists to add, up to 50 at a time. Only available tracks are referenced. Source files and audio are never changed.',
+    loading: 'Looking for playlist files…',
+    empty: 'No M3U or M3U8 playlist files found in the added folders.',
+    counts:
+      '{count} available · {missing} unavailable · {duplicates} repeated entries',
+    existing: 'Already added as {name}',
+    preview: 'Preview the first 30 tracks',
+    truncated: 'The scan reached its limit; this list is incomplete.',
+    add: 'Add selected playlists ({count})',
+    result:
+      '{added} added · {existing} already present · {failed} need a new preview or could not be imported',
+  },
+  collaboration: {
+    canEdit: 'Pode adicionar e remover músicas',
+    copyHint:
+      'Esta playlist acompanha a origem, então outras pessoas não podem editar as músicas dela. Compartilhe uma cópia editável: ela continua sua, e a original segue acompanhando a origem.',
+    copy: 'Compartilhar uma cópia editável',
+    byEditor: 'de {owner} · você pode adicionar e remover músicas',
+  },
   language: {
     name: 'Português (BR)',
+  },
+  buy: {
+    menu: 'Apoiar o artista',
+    title: 'Apoiar o artista',
+    body: 'Compre a música ou visite o site do próprio artista.',
+    inStore: 'Abrir na loja',
+    search: 'Buscar “{query}”',
+    website: 'Site oficial',
+    failed: 'Não foi possível consultar as lojas.',
+    note: 'O Bandcamp repassa a maior parte de cada venda ao artista. São links comuns: o Downtify não vende nada nem ganha com eles.',
+  },
+  playlistSearch: {
+    placeholder: 'Buscar nesta playlist',
+    all: 'Todas',
+    missing: 'Faltando',
+    failed: 'Falharam',
+    notInNavidrome: 'Fora do Navidrome',
+    fromFolders: 'Suas pastas',
+    unknownSource: 'Origem desconhecida',
+    showing: '{count} de {total}',
+    noMatch: 'Nada corresponde',
+    noMatchHint: 'Tente outras palavras ou outro filtro.',
+  },
+  whatsNew: {
+    title: 'Novidades do Downtify {version}',
+    intro: 'O Downtify foi atualizado para a {version}. Veja o que mudou:',
+    noHighlights:
+      'O Downtify foi atualizado para a {version}. A lista completa de mudanças está no GitHub.',
+    changelog: 'Changelog completo',
+    gotIt: 'Entendi',
+    star: 'Curtindo o Downtify? Deixe uma estrela no GitHub',
+    reopen: 'Novidades',
+    reopenHint:
+      'Os destaques desta versão e um link para o changelog completo.',
   },
   common: {
     cancel: 'Cancelar',
@@ -14,6 +282,7 @@ export default {
     seeAll: 'Ver tudo',
     show: 'Mostrar',
     hide: 'Ocultar',
+    undo: 'Desfazer',
     unknownArtist: 'Artista desconhecido',
     tracks: { one: '{count} faixa', other: '{count} faixas' },
     albums: { one: '{count} álbum', other: '{count} álbuns' },
@@ -74,6 +343,7 @@ export default {
     hintSpotify: 'Faixas, álbuns, playlists e artistas',
     hintYoutube: 'Músicas, álbuns, playlists e artistas do YouTube Music',
     hintDeezer: 'Faixas, álbuns, playlists e artistas do Deezer',
+    hintSoundcloud: 'Faixas do SoundCloud',
     hintCsv: 'Importe um CSV (Soundiiz, Exportify…)',
     downloading: 'Baixando agora',
     waiting: {
@@ -129,7 +399,7 @@ export default {
     typeSingle: 'Single',
     typeEp: 'EP',
     unsupportedLink:
-      'O Downtify não consegue baixar esse link. Cole uma faixa, álbum ou playlist do Spotify, ou um link do YouTube Music.',
+      'O Downtify não consegue baixar esse link. Cole uma faixa, álbum ou playlist do Spotify, um link do YouTube Music ou uma faixa do SoundCloud.',
     tipSearchTitle: 'Busque pelo nome',
     tipSearchBody:
       'Digite um artista, álbum ou música — os resultados vêm do YouTube Music.',
@@ -219,12 +489,19 @@ export default {
     downloadNew: { one: 'Baixar {count} nova', other: 'Baixar {count} novas' },
     redownloadAll: 'Baixar tudo de novo',
     downloadSelected: 'Baixar selecionadas',
+    allHandled: 'Já está na biblioteca ou na fila',
+    addPlaylist: 'Adicionar às minhas playlists',
+    noAvailableTracks:
+      'Ainda não há faixas baixadas disponíveis para adicionar.',
+    saveAvailableHint:
+      '{count} de {total} faixas disponíveis. Os arquivos de áudio são reutilizados; as faixas ausentes não serão baixadas.',
     allInLibrary: 'Tudo já está na biblioteca',
     watchPlaylist: 'Monitorar novas faixas',
     watchArtist: 'Monitorar novos lançamentos',
     openSpotify: 'Abrir no Spotify',
     openYoutube: 'Abrir no YouTube Music',
     openDeezer: 'Abrir no Deezer',
+    openSoundcloud: 'Abrir no SoundCloud',
     filterAll: 'Tudo',
     filterNew: 'Novas',
     filterLibrary: 'Na biblioteca',
@@ -239,7 +516,70 @@ export default {
     playCountSpotify: 'Reproduções no Spotify',
     playCountYoutubeMusic: 'Reproduções no YouTube Music (aproximado)',
   },
+  slskdMisses: {
+    title: 'Por que o slskd não foi usado',
+    hint: 'Músicas que outra fonte baixou, ou que não foram encontradas, depois que o slskd não tinha nada. Clique num motivo para ver exemplos e o que mudar.',
+    reset: 'Zerar',
+    resetTitle: 'Recomeçar a contagem?',
+    resetBody:
+      'Esquece todos os motivos registrados até agora, para que os próximos downloads mostrem se uma mudança de configuração ajudou. Músicas e arquivos não são tocados.',
+    empty:
+      'Nada ainda: desde o último reinício, o slskd atendeu todos os downloads pedidos.',
+    since: '{count} músicas desde {when}',
+    usedInstead: 'Usado no lugar:',
+    nothingFound: 'nada encontrado',
+    reason: {
+      not_configured: 'slskd não configurado',
+      unreachable: 'Não deu para acessar o slskd',
+      search_failed: 'A busca não começou',
+      search_timeout: 'A busca demorou demais',
+      no_results: 'Ninguém compartilhava',
+      no_match: 'Nenhum arquivo correspondia',
+      low_confidence: 'Correspondência abaixo da nota mínima',
+      quality_filtered: 'Barrado pelas regras de qualidade',
+      timeout: 'O download demorou demais',
+      transfer_failed: 'Transferências falharam',
+      tag_mismatch: 'Música errada no arquivo',
+      unknown: 'Desconhecido',
+    },
+    fix: {
+      not_configured:
+        'Preencha a URL do servidor e a chave de API em Configurações → Fontes de áudio.',
+      unreachable:
+        'O slskd estava fora do ar naquela hora. Verifique se está rodando e se a URL está certa.',
+      search_failed:
+        'O slskd recusou a busca, muitas vezes enquanto ainda conecta à rede Soulseek.',
+      search_timeout:
+        'As buscas passaram do tempo limite. Aumente o tempo limite total em Configurações → Fontes de áudio.',
+      no_results:
+        'Ninguém tinha a música com vaga de upload livre. Músicas raras muitas vezes não estão no Soulseek; outra tentativa depois pode achar.',
+      no_match:
+        'Vieram arquivos, mas nenhum batia o bastante com título, artista e duração.',
+      low_confidence:
+        'Apareceu um arquivo parecido, mas abaixo do limite que protege contra músicas erradas (remixes, ao vivo).',
+      quality_filtered:
+        'Arquivos correspondentes foram encontrados, mas nenhum passou nas regras de formato e bitrate. Permitir mais formatos, um bitrate mínimo menor ou arquivos sem bitrate informado deixa passar.',
+      timeout:
+        'Um arquivo foi escolhido, mas não chegou a tempo. Aumente o tempo limite total ou na fila.',
+      transfer_failed:
+        'Todo arquivo escolhido foi recusado ou nunca chegou completo (usuários offline, filas longas). Mais tentativas de candidatos testam mais arquivos.',
+      tag_mismatch:
+        'As tags do arquivo baixado indicavam outra música, então ele foi deixado de lado e mantido na pasta do slskd.',
+      unknown: 'Registrado sem motivo.',
+    },
+  },
   queue: {
+    globalPause: 'Pausar downloads e monitoramentos',
+    globalResume: 'Retomar downloads e monitoramentos',
+    globalTitle: 'Atividade do servidor',
+    globalHint:
+      'Novos downloads e verificações aguardam. O trabalho ativo termina e a fila é mantida.',
+    globalPaused: 'Downloads e monitoramentos pausados.',
+    globalDraining: 'Concluindo o trabalho ativo…',
+    globalRetry: 'Verificar estado',
+    globalFailed: 'Não foi possível confirmar a alteração.',
+    globalAdmin: 'É necessária uma sessão web de administrador.',
+    globalExpired: 'Sessão expirada. Entre novamente.',
     title: 'Fila',
     tabActive: 'Em andamento',
     tabQueued: 'Aguardando',
@@ -252,6 +592,19 @@ export default {
     retryFailed: 'Repetir falhas ({count})',
     clearDone: 'Limpar concluídos ({count})',
     clearAll: 'Limpar fila',
+    pause: 'Pausar downloads',
+    resume: 'Retomar downloads',
+    pauseFailed: 'Não foi possível alterar a fila. Tente novamente.',
+    pausingTitle: 'Pausando downloads…',
+    pausingBody: {
+      one: 'Aguardando {count} download terminar. Nenhum download novo será iniciado.',
+      other:
+        'Aguardando {count} downloads terminarem. Nenhum download novo será iniciado.',
+    },
+    pausedTitle: 'Downloads pausados',
+    pausedBody: 'Nenhum download novo será iniciado até você retomar.',
+    pausedKept:
+      'As músicas em espera continuam na fila, mesmo se o Downtify for reiniciado ou atualizado.',
     emptyTitle: 'Nada na fila',
     emptyBody: 'Busque músicas ou cole um link — os downloads aparecem aqui.',
     emptyAction: 'Encontrar músicas',
@@ -268,15 +621,26 @@ export default {
     },
     showMore: 'Mostrar mais {count}',
     statusQueued: 'Aguardando',
+    statusPaused: 'Pausado',
     statusDone: 'Baixado',
     retry: 'Tentar de novo',
     remove: 'Remover da fila',
     failedGeneric: 'O download falhou.',
-    overridePlaceholder: 'Cole um link do YouTube para usar como áudio',
+    overridePlaceholder:
+      'Cole um link do YouTube ou do SoundCloud para usar como áudio',
     useLink: 'Usar este link',
-    invalidYoutube: 'Isso não parece um link de vídeo do YouTube.',
+    invalidAudioLink:
+      'Isso não parece um link de vídeo do YouTube nem de faixa do SoundCloud.',
     playlistDownloads: 'Downloads de playlists',
     sources: 'Baixado de',
+    fromWatch: 'De {name}',
+    fromWatchTitle:
+      'O Monitor está baixando isto para {name}. Abre o monitoramento.',
+    watches: 'Baixando para monitoramentos',
+    watchesHint:
+      'Os monitoramentos de onde vêm as músicas desta fila. Abra um para pausá-lo ou parar de monitorar.',
+    watchWaiting: 'faltam {count}',
+    openWatchOriginal: 'Abrir o original',
     noSourcesYet: 'Downloads concluídos mostram a origem aqui.',
     importTitle: 'Importar uma biblioteca',
     importHint:
@@ -299,6 +663,21 @@ export default {
     sortArtist: 'Artista',
     sortYear: 'Ano',
     sortTrackCount: 'Número de faixas',
+    trackSort: {
+      order: 'Ordem da playlist',
+      addedNew: 'Adicionadas recentemente',
+      addedOld: 'Adicionadas há mais tempo',
+      titleAsc: 'Título (A–Z)',
+      titleDesc: 'Título (Z–A)',
+      artistAsc: 'Artista (A–Z)',
+      artistDesc: 'Artista (Z–A)',
+      albumAsc: 'Álbum (A–Z)',
+      albumDesc: 'Álbum (Z–A)',
+      releaseNewest: 'Lançamentos mais recentes primeiro',
+      releaseOldest: 'Lançamentos mais antigos primeiro',
+      longest: 'Mais longas primeiro',
+      shortest: 'Mais curtas primeiro',
+    },
     viewGrid: 'Grade',
     viewList: 'Lista',
     emptyTitle: 'Sua biblioteca está vazia',
@@ -325,6 +704,7 @@ export default {
     downloadZip: 'Baixar como ZIP',
     saveToDevice: 'Salvar neste dispositivo',
     upgrade: 'Melhorar biblioteca',
+    storage: 'Armazenamento e uso',
   },
   likes: {
     like: 'Adicionar às Músicas curtidas',
@@ -340,6 +720,28 @@ export default {
     failed: 'Não foi possível atualizar a curtida',
   },
   upgrade: {
+    chooseRecording: 'Choose a Deezer recording',
+    chooseRecordingHint:
+      'Review an exact recording when old album tags do not match. The artist and full title must still match.',
+    recordingLink: 'Deezer track link',
+    previewRecording: 'Preview',
+    recordingReviewHint:
+      'Review the album and duration. This prepares a single-track scan; replacement starts only after you confirm the scan.',
+    analyzeRecording: 'Analyze this choice',
+    recordingPreviewFailed: 'Unable to preview this Deezer track.',
+    replacementRescan: 'Options changed: scan again before starting.',
+    deemixTitle: 'Replace recordings with Deemix',
+    replaceAudio: 'Use verified Deemix recordings',
+    replaceAudioHint:
+      'Match the exact artist, title and album. Keep music in the Deemix folder. Ambiguous matches leave originals untouched. This scan replaces audio instead of retagging it.',
+    deleteOriginals: 'Remove old Downtify audio after import',
+    deleteOriginalsHint:
+      'Only remove each verified original after playlists, likes and playback references are updated. External files and sidecars are never removed.',
+    replacementProgress:
+      'Awaiting publication or cleanup: {pending}. Old copies removed: {removed}. Originals kept: {kept}.',
+    audio: 'Deemix recordings',
+    audioHint:
+      'Verify catalog duration and decoded audio before updating playlists and removing an old copy.',
     title: 'Melhorar biblioteca',
     subtitle:
       'Melhore as músicas que você já baixou, em vez de baixá-las de novo.',
@@ -406,6 +808,22 @@ export default {
     ofBytes: '{done} de {total}',
     longJob:
       'Uma biblioteca grande demora. Você pode sair desta página, e um reinício continua a fila.',
+    lyricsQuickTitle: 'Letras que faltam',
+    lyricsQuickHint:
+      'Procura na biblioteca faixas sem letra e já busca as letras, sem escolher nada no meio. As outras melhorias ficam para outra vez.',
+    lyricsQuickButton: 'Escanear e buscar letras',
+    isrc: 'Adicionar ISRC',
+    isrcHint:
+      'Adiciona o ISRC da gravação aos arquivos que não têm, só quando o Deezer confirma sem dúvida.',
+    isrcQuickTitle: 'ISRC para músicas antigas',
+    isrcQuickHint:
+      'Músicas baixadas antes de o Downtify gravar ISRC não têm nenhum. O ISRC é o código da própria gravação: com ele o Downtify encontra duplicatas e a lixeira de músicas reconhece um arquivo. Só entram códigos que o Deezer confirma sem dúvida (mesmo artista e título, duração com até 3 segundos de diferença); todos os outros arquivos ficam exatamente como estão. Pesquise primeiro para ver a lista.',
+    isrcLookupButton: 'Pesquisar ISRC (não grava nada)',
+    isrcAddButton: 'Adicionar ISRC',
+    lyricsPlainOnly:
+      'Só letra não sincronizada: {count} — trocada pela sincronizada quando encontrada',
+    lyricsOutcome:
+      'Letras adicionadas: {added} · Não encontradas: {notFound} · Falhas: {failed}',
     completed: 'Melhoradas',
     skipped: 'Nada a fazer',
     failed: 'Falharam',
@@ -423,14 +841,142 @@ export default {
     stageWriting: 'Gravando o arquivo',
     loadFailed: 'Não foi possível carregar a melhoria da biblioteca',
   },
+  usage: {
+    title: 'Armazenamento e uso',
+    subtitle: 'O tamanho da biblioteca, o quanto ela cresce e de onde veio.',
+    adminOnly: 'Só administradores podem ver isto',
+    adminOnlyHint:
+      'Peça os números de armazenamento a um administrador deste servidor.',
+    loadFailed: 'Não foi possível carregar os números de armazenamento.',
+    tileLibrary: 'Biblioteca',
+    tileAdded: {
+      one: 'Adicionado no último dia',
+      other: 'Adicionado em {count} dias',
+    },
+    tileGrowth: 'Variação',
+    tileFree: 'Espaço livre',
+    tileDownloads: 'Baixadas',
+    tileCleanup: 'Pode ser liberado',
+    songs: {
+      one: '{count} música',
+      other: '{count} músicas',
+    },
+    files: {
+      one: '{count} arquivo',
+      other: '{count} arquivos',
+    },
+    perWeekRate: '{size} por semana',
+    ofTotal: 'de {total}',
+    daysLeft: {
+      one: 'de {total} · cheio em cerca de {count} dia neste ritmo',
+      other: 'de {total} · cheio em cerca de {count} dias neste ritmo',
+    },
+    downloadsShort: '{skipped} puladas · {failed} com falha',
+    growthTitle: 'Tamanho da biblioteca',
+    growthHint:
+      'A biblioteca no fim de cada dia, sem as cópias de trabalho do slskd.',
+    estimated: 'Estimado pelas datas dos arquivos',
+    estimatedNote:
+      'Antes de {date}, o tamanho é estimado pelas datas das músicas que ainda estão na biblioteca, então as apagadas desde então ficam de fora.',
+    allEstimatedNote:
+      'O Downtify anota o tamanho da biblioteca a cada hora a partir de agora. Os dias anteriores são estimados pelas datas das músicas que ainda estão na biblioteca.',
+    addedPerDay: 'Adicionado por dia',
+    addedPerWeek: 'Adicionado por semana',
+    sourcesTitle: 'Por fonte',
+    sourcesHint: {
+      one: 'De onde veio o áudio e o que cada fonte adicionou no último dia.',
+      other:
+        'De onde veio o áudio e o que cada fonte adicionou nos últimos {count} dias.',
+    },
+    addedInPeriod: {
+      one: '+{size} · {count} música no período',
+      other: '+{size} · {count} músicas no período',
+    },
+    emptyLibrary: 'A biblioteca está vazia.',
+    whereTitle: 'Onde está guardado',
+    byLocation: 'Pasta',
+    byFormat: 'Formato',
+    location: {
+      downloads: 'Pasta de downloads',
+      slskd: 'Pasta do slskd',
+      folders: 'Pastas de música extras',
+    },
+    unknown: 'Desconhecido',
+    downloadsTitle: 'Downloads',
+    downloadsHint: {
+      one: 'Como terminaram os downloads da fila e do Monitor de playlists no último dia. Cada tentativa conta.',
+      other:
+        'Como terminaram os downloads da fila e do Monitor de playlists nos últimos {count} dias. Cada tentativa conta.',
+    },
+    outcome: {
+      completed: 'Concluídos',
+      skipped: 'Pulados',
+      failed: 'Com falha',
+    },
+    perDay: 'Por dia',
+    perWeek: 'Por semana',
+    downloadedBySource: 'Baixado por fonte · {size}',
+    noDownloads: 'Nada foi baixado neste período.',
+    logEmptyNote:
+      'Nenhum download foi contado ainda: o Downtify passa a contá-los a partir desta versão.',
+    logSinceNote: 'Os downloads são contados desde {date}.',
+    cleanupTitle: 'Pode ser limpo',
+    cleanupHint:
+      'Espaço que o Downtify reconhece como redundante ou que sobrou. Nada é apagado daqui.',
+    duplicatesTitle: 'Músicas duplicadas',
+    duplicatesHint:
+      '{exact} guardadas duas vezes como o mesmo arquivo, {likely} provavelmente a mesma música de outra fonte. O tamanho é o que manter só a maior cópia liberaria.',
+    duplicateKind: {
+      exact: 'Mesmo arquivo',
+      likely: 'Provavelmente a mesma música',
+    },
+    workingTitle: 'Cópias de trabalho do slskd',
+    workingHint:
+      'Transferências do Soulseek que ficaram na pasta do slskd depois que o Downtify as copiou para a biblioteca.',
+    workingInPlace:
+      'Os arquivos do slskd ficam onde estão, então a pasta do slskd faz parte da biblioteca.',
+    leftoversTitle: 'Arquivos temporários que sobraram',
+    leftoversHint: 'Downloads e conversões incompletos com mais de uma hora.',
+    orphansTitle: 'Arquivos auxiliares órfãos',
+    orphansHint:
+      'Arquivos de letra e capas de álbum cujas músicas não existem mais.',
+    foldersTitle: 'Pastas',
+    foldersHint: 'Tudo o que há nas pastas em que o Downtify grava, por tipo.',
+    rescan: 'Verificar de novo',
+    scanFailed: 'Não foi possível verificar as pastas.',
+    scanning: 'Verificando as pastas…',
+    scannedAt: 'Verificado {when} em {seconds} s',
+    folder: {
+      downloads: 'Pasta de downloads',
+      slskd: 'Pasta do slskd',
+      lyrics: 'Pasta de letras',
+    },
+    kind: {
+      audio: 'Músicas',
+      podcasts: 'Podcasts',
+      lyrics: 'Letras',
+      images: 'Imagens',
+      playlists: 'Playlists',
+      metadata: 'Fotos e perfis de artistas',
+      temporary: 'Arquivos temporários',
+      other: 'Outros',
+    },
+  },
   album: {
     kicker: 'Álbum',
     notFound: 'Álbum não encontrado',
     moreBy: 'Mais de {artist}',
     searchMore: 'Procurar no YouTube Music',
     delete: 'Excluir álbum',
+    markCompilation: 'Marcar como Artistas Diversos',
+    unmarkCompilation: 'Desmarcar como Artistas Diversos',
+    markedCompilation: 'Álbum marcado como Artistas Diversos',
+    unmarkedCompilation: 'O álbum não é mais de Artistas Diversos',
+    compilationPartial: 'Algumas faixas não puderam ser alteradas',
+    compilationFailed: 'Não foi possível alterar o álbum',
   },
   artist: {
+    guest: 'Participação',
     kicker: 'Artista',
     notFound: 'Artista não encontrado',
     findMore: 'Encontrar mais',
@@ -496,6 +1042,23 @@ export default {
   },
   playlists: {
     kicker: 'Playlist',
+    diagnostics: {
+      title: 'Diagnóstico da playlist',
+      check: 'Verificar',
+      refresh: 'Atualizar',
+      unavailable: 'O diagnóstico não está disponível para esta playlist.',
+      items: {
+        spotify_tracks: 'Faixas no Spotify',
+        downloaded: 'Baixadas pelo Downtify',
+        physical_files: 'Arquivos encontrados',
+        track_index: 'Mapeamentos no TrackIndex',
+        monitor_history: 'Histórico do Monitor',
+        navidrome_matched: 'Encontradas no Navidrome',
+        navidrome_rows: 'Faixas na playlist do Navidrome',
+        missing_files: 'Arquivos ausentes',
+        orphan_files: 'Arquivos órfãos',
+      },
+    },
     notFound: 'Playlist não encontrada',
     progress: '{have} de {total} baixadas',
     missingShort: { one: '{count} faltando', other: '{count} faltando' },
@@ -532,6 +1095,38 @@ export default {
     },
     alreadyIn: 'Já está em “{name}”',
     removedTrack: 'Removida de “{name}”',
+    reorder: 'Reordenar',
+    reorderHint: 'Arraste as músicas ou use as setas e salve a nova ordem.',
+    reorderSave: 'Salvar ordem',
+    reordered: 'Ordem salva',
+    reorderStale:
+      'Alguém alterou esta playlist enquanto isso. Ela foi recarregada: organize-a novamente.',
+    moveUp: 'Mover para cima',
+    moveDown: 'Mover para baixo',
+    moveTop: 'Mover para o início',
+    moveBottom: 'Mover para o fim',
+    repeatTitle: 'Já está nesta playlist',
+    repeatBody: {
+      one: 'Esta música já está em “{name}”. Adicionar de novo?',
+      other:
+        '{count} destas músicas já estão em “{name}”. Adicioná-las de novo?',
+    },
+    repeatConfirm: 'Adicionar mesmo assim',
+    repeatCancel: 'Não adicionar',
+    inPlaylist: 'Já adicionada',
+    hideTrack: 'Ocultar da playlist',
+    hiddenTrack: 'Oculta de “{name}”',
+    hiddenTitle: {
+      one: '{count} música oculta',
+      other: '{count} músicas ocultas',
+    },
+    hiddenHint:
+      'Músicas que você ocultou desta playlist. Elas continuam fora quando ela sincroniza com a origem e continuam na sua biblioteca.',
+    hiddenGone: 'Não está mais na sua biblioteca',
+    unhide: 'Mostrar de novo',
+    unhidden: 'De volta em “{name}”',
+    unhiddenLater:
+      'Ela volta para “{name}” quando a playlist baixar o que falta',
     created: 'Criada “{name}”',
     rename: 'Renomear',
     renameTitle: 'Renomear playlist',
@@ -540,6 +1135,12 @@ export default {
     nothingYet: 'Nenhuma faixa ainda',
     nothingYetHint: 'As faixas aparecem aqui conforme terminam de baixar.',
     nothingYetManualHint: 'Adicione músicas da biblioteca.',
+    uploadCover: 'Enviar capa',
+    removeCover: 'Remover capa',
+    coverSaved: 'Capa da playlist salva',
+    coverRemoved: 'Capa da playlist removida',
+    coverInvalid: 'Escolha uma imagem JPEG, PNG ou WebP.',
+    coverTooLarge: 'A imagem deve ter no máximo 10 MiB.',
   },
   track: {
     title: 'Título',
@@ -547,6 +1148,7 @@ export default {
     album: 'Álbum',
     trackNumber: 'Faixa',
     year: 'Ano',
+    releaseDate: 'Data de lançamento',
     length: 'Duração',
     format: 'Formato',
     size: 'Tamanho',
@@ -554,12 +1156,23 @@ export default {
     file: 'Arquivo',
   },
   player: {
+    unlockLayout: 'Desbloquear o layout do player',
+    lockLayout: 'Bloquear o layout do player',
+    resetLayout: 'Redefinir o layout do player',
+    resizeTrackSection: 'Redimensionar a seção de informações da faixa',
+    resizeTransportSection: 'Redimensionar a seção de controles de reprodução',
     nowPlaying: 'Tocando agora',
     openNowPlaying: 'Abrir tocando agora',
     closeNowPlaying: 'Fechar tocando agora',
     queue: 'Fila',
     upNext: 'A seguir',
     lyrics: 'Letra',
+    karaoke: 'Karaoke',
+    karaokeWindow: 'Abrir em uma nova janela',
+    karaokeWindowBlocked:
+      'O navegador bloqueou a nova janela. Permita pop-ups para o Downtify e tente novamente.',
+    karaokeWaiting: 'Aguardando uma música na janela principal do Downtify',
+    fullscreen: 'Tela cheia',
     details: 'Detalhes',
     playing: 'Tocando',
     play: 'Tocar',
@@ -631,6 +1244,30 @@ export default {
       'Não foi possível iniciar o equalizador. A reprodução continua sem ele.',
   },
   monitor: {
+    select: 'Selecionar',
+    selectDone: 'Concluir',
+    selectAllShown: 'Selecionar todos os exibidos',
+    selectWatch: 'Selecionar {name}',
+    selectedCount: {
+      one: '{count} selecionado',
+      other: '{count} selecionados',
+    },
+    selectRangeHint: 'Shift+clique seleciona um intervalo',
+    bulkInterval: 'Mudar verificações para…',
+    bulkUpdated: {
+      one: '{count} monitoramento atualizado',
+      other: '{count} monitoramentos atualizados',
+    },
+    bulkChecking: {
+      one: 'Verificando {count} monitoramento…',
+      other: 'Verificando {count} monitoramentos…',
+    },
+    bulkStopped: {
+      one: '{count} monitoramento parado',
+      other: '{count} monitoramentos parados',
+    },
+    tableColumns: 'Colunas',
+    resetTableColumns: 'Redefinir colunas',
     releaseTypes: 'Baixar',
     releaseTypesAtLeastOne: 'Mantenha ao menos um tipo de lançamento',
     release: { album: 'Álbuns', single: 'Singles', ep: 'EPs' },
@@ -653,6 +1290,48 @@ export default {
     filterAll: 'Todos',
     filterPlaylists: 'Playlists',
     filterArtists: 'Artistas',
+    filterWanted: 'Procurados',
+    wantedSummary: 'Faltando: {songs} em {releases}',
+    wantedSongs: { one: '{count} música', other: '{count} músicas' },
+    wantedReleases: { one: '{count} lançamento', other: '{count} lançamentos' },
+    wantedUpcoming: '{count} anunciados',
+    wantedUnchecked: {
+      one: '{count} lançamento ainda não verificado',
+      other: '{count} lançamentos ainda não verificados',
+    },
+    wantedCheckAll: 'Verificar todos os artistas',
+    wantedDownloadAll: 'Baixar tudo o que falta',
+    wantedConfirmTitle: {
+      one: 'Baixar {count} música que falta?',
+      other: 'Baixar {count} músicas que faltam?',
+    },
+    wantedConfirmUnchecked: {
+      one: 'Mais o que faltar em {count} lançamento ainda não verificado. Verifique todos os artistas antes para saber o número exato.',
+      other:
+        'Mais o que faltar em {count} lançamentos ainda não verificados. Verifique todos os artistas antes para saber o número exato.',
+    },
+    wantedConfirmBody:
+      'As músicas que faltam são baixadas um artista por vez. Você pode acompanhá-las na Fila.',
+    wantedStop: 'Parar',
+    wantedChecking: 'Verificando {done} de {total}: {name}',
+    wantedDownloading: 'Baixando {done} de {total}: {name}',
+    wantedFinished: {
+      one: 'Concluído: {count} artista',
+      other: 'Concluído: {count} artistas',
+    },
+    wantedFailed: { one: '{count} com falha', other: '{count} com falha' },
+    wantedSkipped: { one: '{count} ignorado', other: '{count} ignorados' },
+    wantedStopped: 'Parado',
+    wantedStoppingDownload: 'Parando após {name}…',
+    wantedStoppingCheck: 'Parando…',
+    wantedBusy: 'Uma verificação ou um download de todos já está em andamento.',
+    wantedNotChecked: 'Ainda não verificados: {names}',
+    wantedMore: { one: 'e mais {count}', other: 'e mais {count}' },
+    wantedUncheckedBadge: 'Ainda não verificado',
+    wantedEmpty:
+      'Nada falta: todos os artistas que você acompanha estão completos.',
+    wantedSearch: 'Buscar artistas ou lançamentos',
+    wantedAllTypes: 'Todos os tipos',
     filterPaused: 'Pausados',
     sortAdded: 'Data de adição',
     sortName: 'Nome',
@@ -682,9 +1361,20 @@ export default {
     urlLabelPlaylist: 'Link da playlist',
     urlLabelArtist: 'Link do artista',
     urlPlaceholderPlaylist:
-      'Cole o link de uma playlist do Spotify ou YouTube Music',
-    urlPlaceholderArtist:
-      'Cole o link de um artista do Spotify ou YouTube Music',
+      'Cole o link de uma playlist do Spotify, Deezer ou YouTube Music',
+    urlPlaceholderArtist: 'Cole o link de um artista ou digite um nome',
+    searchArtists: 'Buscar',
+    searchArtistsFor: 'Artistas chamados “{name}”',
+    searchArtistsHelp:
+      'Confira a foto e abra o perfil se tiver dúvida; depois siga o certo.',
+    userLinkTitle: 'Esse é um link de usuário do Spotify, não de artista',
+    userLinkBody:
+      'open.spotify.com/user/… é a conta de um ouvinte: as playlists que alguém criou, não a música de um artista. O Downtify não pode monitorá-la. Os lançamentos de um artista ficam na página de artista, open.spotify.com/artist/…, que todo artista com músicas no Spotify tem.',
+    userLinkYours: 'Seu link',
+    userLinkArtist: 'Link de artista',
+    userLinkHint: 'Busque o nome do artista e escolha pela foto.',
+    userLinkBack: 'Não, voltar',
+    userLinkSearch: 'Encontrar o artista',
     watchPlaylist: 'Monitorar playlist',
     watchArtist: 'Monitorar artista',
     explainerPlaylists:
@@ -731,6 +1421,264 @@ export default {
     saved: 'Monitoramento atualizado',
     retargeted: 'Agora monitorando {name}',
   },
+  artistReleases: {
+    title: 'Lançamentos',
+    hint: 'Tudo o que YouTube Music, Deezer e MusicBrainz listam deste artista, na última verificação, e o que sua biblioteca tem de cada um. Ative um lançamento para baixá-lo mesmo que o tipo não seja acompanhado, ou desative para parar de baixá-lo (o que já está fica).',
+    empty: 'Nenhum lançamento ainda',
+    emptyHint: 'Eles aparecem depois da próxima verificação.',
+    summary:
+      '{complete} completos · {partly} em parte · {missing} ainda sem nada',
+    kinds: 'Do MusicBrainz, baixar também',
+    kindsHint:
+      'Tipos de lançamento que só o MusicBrainz distingue. Mixtapes e trilhas sonoras são música do próprio artista; álbuns ao vivo, coletâneas e remixes costumam repeti-la. Só para este artista.',
+    byYou: 'escolhido por você',
+    switch: 'Baixar {name}',
+    switchedOn: '{name} ativado',
+    switchedOff: '{name} desativado',
+    noneHere: 'Nada aqui.',
+    check: 'Verificar o que eu tenho',
+    checking: 'Lendo listas de faixas: {done} de {total}…',
+    checkDone: 'Pronto: {count} listas lidas, {failed} com erro',
+    checkHint:
+      'Lê a lista de faixas de cada lançamento e compara com toda a sua biblioteca, então os álbuns que você já tinha antes do acompanhamento também contam. Nada é baixado. Lento para artistas grandes: o MusicBrainz permite uma requisição por segundo.',
+    tracks: 'Faixas de {name}',
+    tracksNotRead:
+      'Lista de faixas ainda não lida: toque em Verificar o que eu tenho.',
+    trackHave: 'Na sua biblioteca',
+    trackMissing: 'Faltando',
+    downloadMissing: 'Baixar o que falta',
+    downloadMissingCount: 'Baixar {count} que faltam',
+    missingTitle: 'Baixar o que falta?',
+    missingBody: {
+      one: 'Músicas faltando: {tracks}, de 1 lançamento que o acompanhamento baixa. As músicas que já estão na sua biblioteca são vinculadas, não baixadas de novo.',
+      other:
+        'Músicas faltando: {tracks}, de {count} lançamentos que o acompanhamento baixa. As músicas que já estão na sua biblioteca são vinculadas, não baixadas de novo.',
+    },
+    missingBodyUnread: {
+      one: 'Músicas faltando: {tracks}, de 1 lançamento que o acompanhamento baixa, mais as de lançamentos cuja lista ainda não foi lida ({unread}). As músicas que já estão na sua biblioteca são vinculadas, não baixadas de novo.',
+      other:
+        'Músicas faltando: {tracks}, de {count} lançamentos que o acompanhamento baixa, mais as de lançamentos cuja lista ainda não foi lida ({unread}). As músicas que já estão na sua biblioteca são vinculadas, não baixadas de novo.',
+    },
+    missingConfirm: 'Baixar',
+    missingStarted: 'Baixando o que falta: acompanhe na fila',
+    busy: 'Este artista está sendo verificado: acompanhe na fila.',
+    missingHint:
+      'Baixar o que falta percorre cada lançamento ativado e baixa as músicas que você não tem; ative um lançamento antes para incluí-lo.',
+    kind: {
+      mixtape: 'Mixtapes',
+      soundtrack: 'Trilhas sonoras',
+      live: 'Álbuns ao vivo',
+      compilation: 'Coletâneas',
+      remix: 'Remixes',
+      'dj-mix': 'Mixes de DJ',
+      demo: 'Demos',
+    },
+    section: {
+      album: 'Álbuns',
+      mixtape: 'Mixtapes',
+      ep: 'EPs',
+      single: 'Singles',
+      other: 'Ao vivo, coletâneas e remixes',
+    },
+    filter: {
+      all: 'Todos',
+      missing: 'Para baixar',
+      upcoming: 'Em breve',
+      partly: 'Em parte',
+      complete: 'Completos',
+      not_watched: 'Não acompanhados',
+      off: 'Desativados',
+      not_own: 'Participações',
+    },
+    state: {
+      complete: 'Completo · {have}/{total}',
+      partly: 'Em parte · {have}/{total}',
+      missing: 'Para baixar',
+      upcoming: 'Sai em {date}',
+      upcomingNoDate: 'Em breve',
+      skipped: 'Anterior ao acompanhamento',
+      not_watched: 'Não acompanhado',
+      off: 'Desativado',
+      not_own: 'Participação ou bootleg',
+    },
+  },
+  watchStats: {
+    colActivity: 'Atividade',
+    colStorage: 'Armazenamento',
+    period: 'Período',
+    days: { one: '{count} dia', other: '{count} dias' },
+    totalNew: { one: 'Novas no último dia', other: 'Novas em {count} dias' },
+    totalSongs: 'Músicas dos monitoramentos',
+    totalSize: 'No disco',
+    totalShared: 'Em mais de um monitoramento',
+    statsFailed: 'Não foi possível carregar as estatísticas.',
+    rateWeekShort: '{rate}/semana',
+    sharedShort: '+{count} compartilhadas',
+    activityTooltip:
+      '{added} novas nos últimos {count} dias · {rate} por semana · {trend}',
+    storageTooltip:
+      '{unique} só neste monitoramento · {shared} compartilhados com outros monitoramentos',
+    sortActivity: 'Atividade recente',
+    sortRate: 'Ritmo médio',
+    sortGrowth: 'Crescimento do armazenamento',
+    sortStorage: 'Armazenamento só dele',
+    sortContributed: 'Músicas baixadas',
+    details: 'Atividade e músicas',
+    openInLibrary: 'Abrir na Biblioteca',
+    notFound: 'Monitoramento não encontrado',
+    notFoundHint: 'Ele pode ter sido removido ou pertencer a outra conta.',
+    since: 'Monitorado desde {date}',
+    tileSongs: 'Músicas no disco',
+    tileDownloaded: 'Baixadas por ele',
+    tileLinked: 'Já na biblioteca',
+    tileUnique: 'Só neste monitoramento',
+    tileUniqueHint: {
+      one: '{count} música que nenhum outro monitoramento tem',
+      other: '{count} músicas que nenhum outro monitoramento tem',
+    },
+    tileShared: 'Compartilhadas',
+    tileSharedHint:
+      '{size}, também em outros monitoramentos, guardados uma vez',
+    tileFailing: 'Com falha',
+    unknownNote: {
+      one: '{count} música foi adicionada antes de o Downtify registrar como as músicas entram em um monitoramento.',
+      other:
+        '{count} músicas foram adicionadas antes de o Downtify registrar como as músicas entram em um monitoramento.',
+    },
+    missingNote: {
+      one: '{count} música registrada por este monitoramento não está mais no disco.',
+      other:
+        '{count} músicas registradas por este monitoramento não estão mais no disco.',
+    },
+    activityTitle: 'Atividade',
+    activityHint:
+      'Músicas novas que ele adicionou: não as que já estavam na sua biblioteca, nem as da primeira verificação.',
+    newSongsLabel: {
+      one: 'música nova adicionada',
+      other: 'músicas novas adicionadas',
+    },
+    rateDay: 'Por dia',
+    rateWeek: 'Por semana',
+    rateMonth: 'Por mês',
+    trendUp: 'Adicionando mais ultimamente',
+    trendDown: 'Adicionando menos ultimamente',
+    trendSteady: 'Ritmo estável',
+    trendIdle: 'Nada novo ultimamente',
+    trendNew: 'Ainda é cedo para dizer',
+    periodGrowth: '{size} de áudio novo',
+    periodLinked: {
+      one: 'mais {count} já estava na sua biblioteca',
+      other: 'mais {count} já estavam na sua biblioteca',
+    },
+    periodInitial: {
+      one: '{count} veio com a primeira verificação',
+      other: '{count} vieram com a primeira verificação',
+    },
+    periodUnknown: {
+      one: '{count} delas foi registrada antes de o Downtify registrar como',
+      other:
+        '{count} delas foram registradas antes de o Downtify registrar como',
+    },
+    barsPerDay: 'Músicas novas por dia',
+    barsPerWeek: 'Músicas novas por semana',
+    providersTitle: 'De onde veio o áudio',
+    failuresTitle: {
+      one: '{count} música continua falhando',
+      other: '{count} músicas continuam falhando',
+    },
+    failuresClear: 'Limpar',
+    failuresClearHint:
+      'Limpar recomeça a lista depois que você mudou uma configuração; músicas que ainda falham voltam na próxima verificação.',
+    attempts: { one: '{count} tentativa', other: '{count} tentativas' },
+    lastTried: 'última tentativa {when}',
+    songsTitle: 'Músicas deste monitoramento',
+    songsHint:
+      'Mais recentes primeiro, incluindo músicas que já saíram da playlist. Selecione algumas para tocar, adicionar a uma playlist ou excluir.',
+    filter: {
+      all: 'Todas',
+      recent: { one: 'Último dia', other: 'Últimos {count} dias' },
+      downloaded: 'Baixadas por ele',
+      linked: 'Já na biblioteca',
+      unknown: 'Antes do registro',
+    },
+    noSongs: 'Nenhuma música deste monitoramento no disco',
+    noSongsHint:
+      'Elas aparecem aqui quando uma verificação as baixa ou as encontra na sua biblioteca.',
+  },
+  origin: {
+    menu: 'De onde veio',
+    title: 'De onde veio esta música',
+    body: 'Os monitoramentos do Monitor de Playlists que a trouxeram para a sua biblioteca.',
+    failed: 'Não foi possível carregar de onde veio esta música.',
+    firstTitle: 'Baixada primeiro por',
+    none: 'Nenhum monitoramento a baixou: foi baixada manualmente ou antes de o Downtify registrar isso.',
+    otherAccount: 'Um monitoramento de outra conta',
+    backfill: 'Primeira verificação',
+    estimated: 'Provavelmente',
+    gone: 'Esse monitoramento foi removido ou agora segue outro link.',
+    watchesTitle: {
+      one: 'Em {count} monitoramento',
+      other: 'Em {count} monitoramentos',
+    },
+    noWatches: 'Nenhum monitoramento a tem agora.',
+    others: {
+      one: '{count} deles pertence a outra conta.',
+      other: '{count} deles pertencem a outras contas.',
+    },
+    oneFile:
+      'É um arquivo só: todos os monitoramentos apontam para a mesma cópia.',
+    outcome: {
+      downloaded: 'Baixou',
+      linked: 'Já na biblioteca',
+      unknown: 'Antes do registro',
+    },
+  },
+  sharing: {
+    title: 'Compartilhar “{name}”',
+    hint: 'Quem receber pode ouvir, seguir e salvar uma cópia. Só quem você deixar editar pode adicionar ou remover músicas.',
+    private: 'Privada',
+    privateHint: 'Só você pode ver.',
+    shared: 'Pessoas específicas',
+    sharedHint: 'Escolha quem pode ver.',
+    public: 'Pública',
+    publicHint: 'Todos neste servidor podem ver.',
+    noOtherUsers: 'Não há outras contas para compartilhar.',
+    findUser: 'Procurar pessoa',
+    loadingUsers: 'Carregando pessoas…',
+    saved: {
+      private: '“{name}” voltou a ser privada',
+      shared: '“{name}” compartilhada',
+      public: '“{name}” agora é pública',
+    },
+    share: 'Compartilhar…',
+    new: 'Nova',
+    following: 'Seguindo',
+    follow: 'Seguir',
+    unfollow: 'Deixar de seguir',
+    followed: 'Seguindo “{name}”',
+    unfollowed: 'Você deixou de seguir “{name}”',
+    saveCopy: 'Salvar uma cópia',
+    copied: 'Cópia salva como “{name}”',
+    open: 'Abrir',
+    detach: 'Desvincular da origem',
+    detachTitle: 'Desvincular “{name}” da origem?',
+    detachBody:
+      'Você poderá adicionar e remover músicas. As músicas continuam como estão, mas o Downtify deixa de manter a playlist em sincronia com o Spotify ou YouTube Music e remove o monitoramento, se houver.',
+    detached: '“{name}” agora pode ser editada',
+    by: 'de {owner}',
+    sharedWithCount: {
+      one: 'Compartilhada com {count} pessoa',
+      other: 'Compartilhada com {count} pessoas',
+    },
+    sharedWithMe: 'Compartilhadas comigo',
+    sharedWithMeHint:
+      'Playlists que outras pessoas compartilharam com você. Você pode ouvir e, quando o dono deixar, adicionar ou remover músicas.',
+    publicPlaylists: 'Playlists públicas',
+    publicPlaylistsHint:
+      'Compartilhadas com todos neste servidor. Siga uma para mantê-la na barra lateral.',
+    navTitle: 'Compartilhadas com você',
+    showMore: 'Mostrar mais {count}',
+  },
   settings: {
     apps: 'Apps',
     title: 'Configurações',
@@ -764,6 +1712,13 @@ export default {
     showLyricsHint:
       'Desative para esconder o painel de letras, o botão e o atalho. Seus arquivos mantêm as letras, e os downloads continuam buscando.',
     searchGroup: 'Busca',
+    playlistsGroup: 'Playlists',
+    showPublicPlaylists: 'Mostrar playlists públicas',
+    showPublicPlaylistsHint:
+      'Lista as playlists públicas de outras pessoas na Biblioteca. As que você segue sempre aparecem.',
+    allowPlaylistSharing: 'Permitir que usuários compartilhem playlists',
+    allowPlaylistSharingHint:
+      'Usuários podem compartilhar playlists com outros usuários ou torná-las públicas. Desativado, todas as playlists compartilhadas ficam ocultas até você reativar.',
     searchAlbums: 'Mostrar álbuns nos resultados',
     searchAlbumsHint:
       'Também buscar álbuns, com a opção de baixar o álbum inteiro.',
@@ -781,7 +1736,46 @@ export default {
     sourceYtmHint: 'Melhores correspondências de metadados',
     sourceYt: 'YouTube',
     sourceYtHint: 'Alternativa para músicas ausentes do YouTube Music',
+    sourceSoundcloud: 'SoundCloud',
+    sourceSoundcloudHint:
+      'Uploads que faltam em outras fontes, e a própria faixa dos links do SoundCloud',
+    sourceNeedsTitle: 'O que cada fonte precisa',
+    sourceNeedsSlskd:
+      'slskd: seu próprio servidor slskd, ligado à rede gratuita Soulseek. Sem assinatura; a qualidade é o que as pessoas compartilham, muitas vezes FLAC ou MP3 320.',
+    sourceNeedsDeemix:
+      'Deemix: seu próprio servidor Deemix e sua própria conta Deezer. Uma conta gratuita só recebe MP3 128 kbps; MP3 320 e FLAC precisam de um plano pago da Deezer. O Downtify não fornece nem contorna um.',
+    sourceNeedsYoutube:
+      'YouTube Music e YouTube: nada para configurar. O áudio é com perdas (cerca de 128–160 kbps).',
+    sourceNeedsSoundcloud:
+      'SoundCloud: nada para configurar, sem conta. As transmissões costumam ser de 128–160 kbps.',
+    sourceNeedsCover:
+      'Seja qual for a fonte, a capa embutida é a que o Downtify busca para a música (Configurações → Downloads → Tamanho da capa).',
+    deemixTitle: 'Deemix',
+    deemixHint:
+      'Download from your own Deemix server. Requested quality requires the matching Deezer entitlement.',
+    deemixEnabled: 'Use Deemix',
+    deemixInPlace:
+      'Keep audio, artwork and lyrics in the shared Deemix folder, without rewriting its tags. Configure a private ARL file on the server; do not paste it here.',
+    deemixUrl: 'Deemix server URL',
+    deemixRemote: 'Download folder inside Deemix',
+    deemixLocal: 'Same folder inside Downtify (read-only is supported)',
+    deemixQuality: 'Audio quality',
     slskdTitle: 'slskd',
+    slskdFormats: 'Prioridade dos formatos',
+    slskdFormatsHint:
+      'Extensões separadas por vírgula, da maior para a menor prioridade (por exemplo, flac, mp3).',
+    slskdMinBitrate: 'Bitrate mínimo para formatos com perdas',
+    slskdMinBitrateHint:
+      'Arquivos com perdas que informam um bitrate menor são ignorados. Arquivos sem bitrate informado continuam permitidos, a menos que a prioridade estrita de formato esteja ativa. No modo estrito, FLAC não é afetado.',
+    slskdAttempts: 'Tentativas de candidatos',
+    slskdAttemptsHint:
+      'No modo estrito, tenta esse número de candidatos por formato; caso contrário, o total.',
+    slskdStrictPriority: 'Prioridade estrita de formatos',
+    slskdStrictPriorityHint:
+      'Tenta cada formato na ordem listada e classifica as correspondências dentro de cada formato.',
+    slskdWhitelist: 'Permitir somente formatos listados',
+    slskdWhitelistHint:
+      'Rejeita resultados com extensões que não estejam na lista.',
     slskdHint:
       'Baixe do Soulseek pelo seu servidor slskd. Faixas não encontradas passam para a próxima fonte.',
     slskdEnabled: 'Usar slskd',
@@ -792,9 +1786,40 @@ export default {
     slskdFolderHint: 'O caminho dentro do contêiner do Downtify, não no host.',
     slskdTimeout: 'Tempo limite total',
     slskdQueuedTimeout: 'Tempo limite na fila',
+    slskdTimeoutHint:
+      'Quanto tempo um download pode levar antes de tentar o próximo candidato.',
+    slskdQueuedTimeoutHint:
+      'Quanto tempo esperar na fila de envio de outro usuário antes de desistir dele.',
+    slskdProfile: 'Perfil de qualidade',
+    slskdProfileHint:
+      'Um ponto de partida para a lista de formatos. Altere qualquer campo abaixo para personalizar.',
+    slskdProfileDefault: 'Padrão',
+    slskdProfileLossless: 'Lossless primeiro',
+    slskdProfileLossy: 'Só com perdas',
+    slskdAdvanced: 'Ajuste fino de qualidade e correspondência',
+    slskdAdvancedHint:
+      'Regras extras de bitrate, tentativas de candidatos e tempos limite. Desativado, as regras extras de bitrate não são usadas.',
+    slskdUnknownBitrate: 'Arquivos sem bitrate informado',
+    slskdUnknownBitrateHint:
+      'Alguns usuários do Soulseek não informam o bitrate. O padrão os rejeita só no modo estrito com bitrate mínimo.',
+    slskdUnknownAuto: 'Padrão',
+    slskdUnknownAllow: 'Permitir',
+    slskdUnknownReject: 'Rejeitar',
+    slskdPreferBitrate: 'Tentar o maior bitrate primeiro',
+    slskdPreferBitrateHint:
+      'Entre os arquivos que correspondem bem o suficiente, começar pela melhor qualidade em vez do nome de arquivo mais parecido.',
+    slskdFormatFloors: 'Bitrate mínimo por formato',
+    slskdFormatFloorsHint:
+      'Deixe em branco para usar o mínimo acima. Formatos eficientes como AAC (m4a) e Opus soam bem com bitrates menores que MP3.',
+    slskdMaxBitrate: 'Bitrate máximo',
+    slskdMaxBitrateHint:
+      '0 permite qualquer um. Por volta de 400 ignora áudio lossless dentro de arquivos .m4a (ALAC) e mantém os arquivos pequenos.',
     slskdInPlace: 'Manter arquivos na pasta do slskd',
     slskdInPlaceHint:
-      'Marcar os arquivos onde o slskd os salvou em vez de copiar para sua pasta de downloads.',
+      'Ativado: marca os arquivos no local e os mantém. Desativado: copia e marca em Downloads; remove a origem somente após a importação bem-sucedida. Falhas mantêm a origem.',
+    slskdKeepCover: 'Manter a capa do arquivo quando for maior',
+    slskdKeepCoverHint:
+      'Arquivos compartilhados costumam trazer a capa do álbum em tamanho cheio. Ligado: um arquivo do slskd mantém a própria capa quando ela é maior que a que o Downtify busca (Spotify, YouTube Music). Desligado: a capa buscada sempre a substitui.',
     youtubeTitle: 'YouTube',
     cookies: 'Cookies do YouTube',
     cookiesHint:
@@ -808,13 +1833,29 @@ export default {
     cookiesLocked: 'Definido pela variável de ambiente DOWNTIFY_COOKIES_FILE.',
     cookiesEnvMissing:
       'Esse arquivo não existe dentro do contêiner — verifique o caminho e o volume.',
+    cookiesCheck: 'Verificar agora',
+    cookiesChecked: 'verificado {when}',
+    cookiesStateValid: 'Conectado',
+    cookiesStateSignedOut: 'Desconectado',
+    cookiesStateNoAccount: 'Sem conta',
+    cookiesStateError: 'Falha na verificação',
+    cookiesStateUnknown: 'Ainda não verificado',
+    cookiesBotCheck: 'verificação de bot {when}',
+    cookiesSignedOutHint:
+      'O YouTube não aceita mais estes cookies. Entre no YouTube numa janela anônima, exporte um novo cookies.txt, feche a janela e envie o arquivo aqui.',
+    cookiesKeepAliveHint:
+      'O Downtify mantém estes cookies conectados renovando-os a cada poucos minutos. Exporte-os de uma janela anônima e feche-a depois: uma aba aberta no navegador renova os cookies e desconecta esta cópia.',
     audioGroup: 'Áudio',
     format: 'Formato',
     formatHint:
       'Arquivos baixados do YouTube são convertidos para este formato.',
+    formatOriginal: 'Original',
+    formatOriginalHint:
+      'Mantém o melhor fluxo de áudio disponível sem recodificá-lo. A extensão do arquivo depende da fonte.',
     bitrate: 'Qualidade',
     bitrateHint: 'Taxa de bits para formatos com perdas.',
     bitrateLossless: 'Não usado para FLAC, que é sem perdas.',
+    bitrateOriginal: 'Não usado ao manter o formato de áudio original.',
     filesGroup: 'Arquivos',
     template: 'Nome do arquivo',
     templateHint: 'Use / para criar pastas.',
@@ -848,12 +1889,26 @@ export default {
     syncDelay: 'Pausa entre a sincronização',
     syncDelayHint:
       'Espera depois de cada lote de faixas importadas (tamanho = Downloads simultâneos) antes de buscar letra, capa e gênero. Evita limite de taxa em pastas grandes.',
+    idsGroup: 'IDs das músicas',
+    isrc: 'Gravar códigos ISRC',
+    isrcHint:
+      'Salva o ISRC de cada novo download, o código que identifica uma gravação, para reconhecer a mesma música mesmo com outro nome. Buscado no Deezer; omitido quando não há certeza.',
     artGroup: 'Capa',
     coverArt: 'Incorporar capa',
     coverArtHint: 'Desative para arquivos menores e downloads mais rápidos.',
+    coverMin: 'Tamanho mínimo da capa',
+    coverMinHint:
+      'Eleva a meta de tamanho de capa acima para pelo menos este valor. Desativado: a meta é só o tamanho de capa.',
+    coverMinOff: 'Desativado',
+    coverLargest: 'Sempre usar a maior capa',
+    coverLargestHint:
+      'Cada download pede a capa do lançamento ao Spotify, iTunes e YouTube Music e incorpora a maior (muitas vezes 1200 px do iTunes). Um pouco mais lento por faixa. Desligado: a capa da fonte da faixa, a menos que esteja abaixo do mínimo.',
     coverSize: 'Tamanho da capa',
     coverSizeHint:
-      'Para capas do YouTube Music e Deezer. Capas do Spotify sempre usam o maior tamanho disponível.',
+      'O tamanho que a capa de cada download busca. Uma menor – a maior do Spotify tem 640 px – é trocada pela maior que Spotify, iTunes, YouTube Music ou Deezer têm para a mesma música. As capas nunca são ampliadas.',
+    coverSizeRaised:
+      'O tamanho mínimo de capa abaixo eleva isto para {px} px, por isso os tamanhos menores ficam esmaecidos.',
+    coverSizeRaisedShort: 'Elevado para {px} px pelo tamanho mínimo de capa',
     artistCover: 'Obter fotos de artista automaticamente',
     artistCoverHint:
       'Baixa foto do artista, salva em .metadata/ArtistImage, também pode ser utilizada em serviços como Navidrome.',
@@ -877,6 +1932,53 @@ export default {
     lyricsLrclibHint: 'Banco comunitário — letras simples e sincronizadas',
     lyricsNetease: 'NetEase Cloud Music',
     lyricsNeteaseHint: 'Catálogo grande, normalmente sincronizado',
+    lyricsKugou: 'Kugou Music',
+    lyricsKugouHint: 'Catálogo grande, sincronizadas',
+    lyricsSyncedOnly: 'Só letras sincronizadas',
+    lyricsSyncedOnlyHint:
+      'Ignora letras sem marcação de tempo e pergunta ao próximo provedor. Melhorar biblioteca passa a contar faixas só com letra simples como sem letra. A letra sincronizada então a substitui, também nas tags do próprio arquivo.',
+    ratingsGroup: 'Avaliações do Deezer',
+    ratingsHint:
+      'Dá às suas músicas no Navidrome de 0 a 5 estrelas conforme a popularidade no Deezer, como o dztnr. As estrelas pertencem à conta do Navidrome acima.',
+    ratingsRepeat: 'Repetir',
+    ratingsRepeatOff: 'Desligado',
+    ratingsRepeatDaily: 'Todo dia',
+    ratingsRepeatWeekly: 'Toda semana',
+    ratingsRepeatMonthly: 'Todo mês',
+    ratingsSkipRated: 'Pular músicas que já têm estrelas',
+    ratingsSkipRatedHint:
+      'As estrelas que você mesmo colocou continuam. As próximas execuções pulam todas as músicas que já têm estrelas.',
+    ratingsSkipStarred: 'Pular favoritas',
+    ratingsGrading: 'Classificação',
+    ratingsGradingAbsolute: 'Popularidade mundial',
+    ratingsGradingArtist: 'Em relação à música mais popular do artista',
+    ratingsGradingAlbum: 'Em relação à música mais popular do álbum',
+    ratingsGradingHint:
+      'Comparar com a música mais popular do artista dá 5 estrelas também aos sucessos de artistas menos conhecidos.',
+    ratingsRun: 'Executar agora',
+    ratingsPreview: 'Prévia',
+    ratingsStop: 'Parar',
+    ratingsReading: 'Lendo sua biblioteca do Navidrome…',
+    ratingsProgress: '{done} de {total} músicas',
+    ratingsLast:
+      'Última execução {when}: {rated} avaliadas, {skipped} puladas, {notFound} não encontradas no Deezer',
+    ratingsLastPreview:
+      'Prévia {when}: {rated} seriam avaliadas, {skipped} puladas, {notFound} não encontradas no Deezer',
+    ratingsStopped: 'Interrompida',
+    ratingsNext: 'Próxima execução {when}',
+    ratingsNextSoon: 'Próxima execução dentro de uma hora',
+    ratingsNever: 'Ainda não executada',
+    ratingsFailedDeezer:
+      'Não foi possível acessar o Deezer. As estrelas já dadas continuam.',
+    ratingsFailedNavidrome: 'Erro do Navidrome: {message}',
+    ratingsFailed: 'A avaliação falhou: {message}',
+    ratingsNotConfigured: 'Salve primeiro o login do Navidrome.',
+    ratingsBusy: 'Já há uma avaliação em andamento.',
+    ratingsColSong: 'Música',
+    ratingsColRank: 'Popularidade no Deezer',
+    ratingsColStars: 'Estrelas',
+    ratingsUnmatched: 'Não encontradas no Deezer ({count})',
+    ratingsFirstRows: 'Mostrando as primeiras {count} músicas.',
     navidromeTitle: 'Navidrome',
     navidromeHint:
       'Espelha as playlists baixadas no Navidrome. A pasta de músicas dele precisa incluir os downloads do Downtify.',
@@ -890,6 +1992,10 @@ export default {
     navidromeAdminHint:
       'Opcional — permite ao Downtify iniciar uma varredura para novas músicas aparecerem mais rápido.',
     test: {
+      connection_not_deemix: 'The server is not a compatible Deemix instance.',
+      quality_unavailable:
+        'The Deezer account cannot stream the requested quality.',
+
       button: 'Testar conexão',
       testing: 'Testando…',
       needFields: 'Preencha os campos acima primeiro.',
@@ -930,7 +2036,17 @@ export default {
     navidromeSync: 'Criar playlists no Navidrome',
     navidromeSyncHint:
       'Após downloads de playlists e verificações do monitor, mantém uma playlist com o mesmo nome no Navidrome.',
+    doctor: 'Doutor',
+    navidromeM3uImport: 'Deixar o Navidrome importar as playlists M3U',
+    navidromeM3uImportHint:
+      'O Navidrome transforma cada M3U que o Downtify grava em uma playlist com capa. Com isto ativado, o Downtify não cria uma segunda pela API.',
+    navidromeScanWhenIdle: 'Esperar ninguém estar ouvindo para escanear',
+    navidromeScanWhenIdleHint:
+      'Enquanto um app do Navidrome está tocando, o escaneamento que o Downtify inicia após os downloads espera (verificado a cada minuto), para não interromper a reprodução. As músicas novas aparecem no Navidrome quando a reprodução parar.',
     navidromePublic: 'Tornar públicas as playlists do Navidrome',
+    primaryLibrary: 'Primary library folder',
+    primaryLibraryHint:
+      'Prefer this folder for matching artist, song and album. Files and saved playlist paths are preserved; nothing is deleted.',
     libraryGroup: 'Biblioteca',
     coverCache: 'Cache de capas',
     coverCacheHint:
@@ -1035,6 +2151,7 @@ export default {
     lyrics: 'Letra',
     queue: 'A seguir',
     search: 'Buscar',
+    findInPlaylist: 'Buscar na playlist (na página dela)',
     goLibrary: 'Ir para a biblioteca',
     goQueue: 'Ir para a fila',
     close: 'Fechar tocando agora',
@@ -1043,9 +2160,14 @@ export default {
   auth: {
     signInTitle: 'Entrar no Downtify',
     signInBody: 'Entre com seu usuário e senha.',
+    signInBodyOidcOnly: 'Entre usando seu provedor de identidade.',
     username: 'Usuário',
     password: 'Senha',
     signIn: 'Entrar',
+    oidcSignIn: 'Continuar com o provedor de identidade',
+    or: 'ou',
+    oidcFailed:
+      'Não foi possível entrar pelo provedor de identidade. Tente novamente.',
     wrongPassword: 'Usuário ou senha incorretos',
     tooMany: 'Tentativas demais. Espere alguns minutos e tente de novo.',
     forgotHint:
@@ -1103,6 +2225,12 @@ export default {
     androidUnreleased:
       'Nenhuma versão foi publicada ainda: o app continua em desenvolvimento, então não há nada para instalar por enquanto.',
     androidRepo: 'Ver o repositório',
+    iosGroup: 'Downtify para iOS',
+    iosHint:
+      'Um aplicativo para iPhone e iPad que navega e reproduz sua biblioteca neste servidor.',
+    iosBody:
+      'Entre com sua conta ou vincule o aplicativo com um código desta página. Navegue e reproduza sua biblioteca, salve músicas para ouvir offline e controle a reprodução pela tela bloqueada.',
+    iosRepo: 'Ver o repositório',
   },
   replace: {
     menu: 'Substituir áudio…',
@@ -1110,7 +2238,8 @@ export default {
     body: 'Música ou versão errada? Escolha a certa. O arquivo mantém o nome, as tags, a capa e a letra, e continua nas playlists.',
     current: 'Atual',
     search: 'Buscar',
-    searchHint: 'Ou cole um link do YouTube ou do YouTube Music.',
+    searchHint:
+      'Ou cole um link do YouTube, do YouTube Music ou do SoundCloud.',
     searchButton: 'Buscar',
     results: 'Versões para escolher',
     none: 'Nada encontrado. Tente outras palavras ou cole um link.',
@@ -1119,11 +2248,58 @@ export default {
     running: 'Substituindo o áudio…',
     done: 'Áudio substituído',
     failed: 'Não foi possível substituir o áudio',
+    handReplaced:
+      'Você substituiu este áudio manualmente em {date}. Os downloads deixam este arquivo como está.',
+    unprotect: 'Deixar os downloads substituírem',
+    unprotected: 'Os downloads podem substituir este arquivo de novo',
+    uploading: 'Enviando o arquivo…',
+    fileTitle: 'Ou use um arquivo do seu dispositivo',
+    fileHint:
+      'Um arquivo {format} é usado como está. Outros arquivos de áudio (MP3, FLAC, M4A, WAV…) são convertidos para {format}.',
+    fileChoose: 'Escolher um arquivo…',
+    fileOther: 'Escolher outro arquivo…',
+    fileConverted: 'Convertido para {format}',
     source: {
       'youtube-music': 'YouTube Music',
       youtube: 'YouTube',
       link: 'Link',
     },
+  },
+  backup: {
+    title: 'Backups',
+    hint: 'As configurações, cada monitoramento com suas opções e uma lista de todas as músicas da biblioteca (artista, título, álbum, de onde veio). Não os arquivos de música: se eles se perderem, uma instalação restaurada sabe quais músicas tinha e as baixa de novo.',
+    schedule: 'Backups automáticos',
+    scheduleHint:
+      'Os {keep} backups mais recentes são mantidos. Um novo é gravado e conferido antes de o mais antigo ser apagado.',
+    every0: 'Desligado',
+    every24: 'Diário',
+    every72: 'A cada 3 dias',
+    every168: 'Semanal',
+    saved: 'Backups salvos',
+    savedHint:
+      'Ficam na pasta backups ao lado do settings.json. Baixe um para ter uma cópia fora deste servidor. Ele guarda suas configurações como estão, incluindo senhas e chaves de API: mantenha-o privado.',
+    now: 'Fazer backup agora',
+    done: 'Backup salvo',
+    failed: 'O último backup falhou: {error}',
+    none: 'Nenhum backup ainda.',
+    counts: 'Monitoramentos: {watches} · Músicas: {songs} · {size}',
+    download: 'Baixar',
+    restore: 'Restaurar',
+    fromFile: 'Restaurar um arquivo de backup',
+    fromFileHint:
+      'Carregue um backup deste ou de outro Downtify, por exemplo em uma instalação nova. Monitoramentos que já existem aqui não são alterados.',
+    part_settings: 'Configurações',
+    part_watches: 'Monitoramentos',
+    part_songs: 'Baixar de novo as músicas que faltam na biblioteca',
+    chooseFile: 'Escolher arquivo de backup…',
+    confirmTitle: 'Restaurar este backup?',
+    confirmBody:
+      'Isto traz de volta: {parts}. Suas configurações atuais são substituídas pelas do backup.',
+    restored: 'Backup restaurado',
+    resultSettings: 'Configurações restauradas',
+    resultWatches: '{added} monitoramentos adicionados, {present} já existiam',
+    resultSongs: '{missing} músicas faltando, {queued} na fila para baixar',
+    resultNoSongs: 'Nenhuma música faltava',
   },
   port: {
     label: 'Porta',
@@ -1175,6 +2351,32 @@ export default {
       '{name} entrou com a senha padrão, que qualquer um que conheça o Downtify sabe. Troque-a em Configurações → Geral.',
     later: 'Depois',
     changePassword: 'Trocar senha',
+  },
+  visibility: {
+    hide: 'Ocultar dos usuários',
+    show: 'Mostrar aos usuários',
+    hiddenShort: 'Oculto',
+    hidden: {
+      one: 'Oculto dos usuários',
+      other: '{count} itens ocultos dos usuários',
+    },
+    shown: {
+      one: 'Visível aos usuários',
+      other: '{count} itens visíveis aos usuários',
+    },
+    hiddenBy: {
+      track: 'Oculta dos usuários',
+      album: 'Oculta dos usuários junto com o álbum',
+      artist: 'Oculta dos usuários junto com o artista',
+    },
+    title: 'Oculto dos usuários',
+    hint: 'Todos veem todas as músicas baixadas. O que você oculta aqui some para os usuários; os administradores continuam vendo tudo. Oculte músicas, álbuns ou artistas pela Biblioteca.',
+    none: 'Nada está oculto. Use “Ocultar dos usuários” em uma música, álbum ou artista na Biblioteca.',
+    group: {
+      artists: 'Artistas',
+      albums: 'Álbuns',
+      tracks: 'Músicas',
+    },
   },
   users: {
     title: 'Usuários',
@@ -1243,6 +2445,9 @@ export default {
       unlike: 'Descurtidas',
       delete: 'Arquivos excluídos',
       audio_replaced: 'Áudios substituídos',
+      album_compilation: 'Coletâneas marcadas',
+      library_hidden: 'Itens ocultos dos usuários',
+      library_shown: 'Itens mostrados aos usuários',
       device_paired: 'Apps pareados',
       device_unpaired: 'Apps despareados',
       user_created: 'Usuários criados',
@@ -1261,6 +2466,10 @@ export default {
       unlike: 'descurtiu {what}',
       delete: 'excluiu {what}',
       audio_replaced: 'substituiu o áudio de {what}',
+      album_compilation:
+        'alterou se {what} é uma coletânea de Artistas Diversos',
+      library_hidden: 'ocultou {what} dos usuários',
+      library_shown: 'mostrou {what} aos usuários',
       device_paired: 'pareou {what}',
       device_unpaired: 'despareou {what}',
       user_created: 'criou o usuário {what}',
@@ -1366,6 +2575,10 @@ export default {
     playbackSpeed: 'Velocidade de reprodução',
   },
   confirm: {
+    stopWatchingManyTitle: {
+      one: 'Parar de monitorar {count} item?',
+      other: 'Parar de monitorar {count} itens?',
+    },
     deleteTrackTitle: 'Excluir “{title}”?',
     deleteTracksTitle: 'Excluir {count} faixas?',
     deleteTracksBody:
@@ -1399,6 +2612,11 @@ export default {
       other: '{count} faixas adicionadas à fila',
     },
     deleted: { one: 'Faixa excluída', other: '{count} faixas excluídas' },
+    releasedShared: {
+      one: '{count} música continua na biblioteca compartilhada (outra pessoa também a baixou)',
+      other:
+        '{count} músicas continuam na biblioteca compartilhada (outras pessoas também as baixaram)',
+    },
     deletePartial: {
       one: '{count} arquivo não pôde ser excluído',
       other: '{count} arquivos não puderam ser excluídos',
@@ -1428,5 +2646,351 @@ export default {
   },
   source: {
     from: 'Baixado de {source}',
+  },
+  doctor: {
+    title: 'Doutor',
+    intro:
+      'Versões novas do Downtify corrigem problemas daqui para frente, mas arquivos e playlists gravados por versões antigas continuam como estavam. O Doutor encontra esses restos e repara o que consegue provar que é seguro.',
+    checkup: 'Verificação',
+    checkupHint:
+      'Analisa sobras do slskd, músicas e playlists duplicadas e o que o Navidrome mostra. Não altera nada.',
+    lastCheckup: 'Última verificação: {when}',
+    runCheckup: 'Verificar agora',
+    stop: 'Parar',
+    step: {
+      starting: 'Iniciando…',
+      library: 'Lendo a biblioteca…',
+      playlists: 'Lendo as playlists…',
+      duplicates: 'Procurando músicas duplicadas…',
+      monitor: 'Verificando playlists monitoradas…',
+      navidrome: 'Consultando o Navidrome…',
+      pausing: 'Aguardando os downloads em andamento…',
+      listing: 'Listando a pasta do slskd…',
+      verifying: 'Comparando o áudio com a biblioteca…',
+      deleting: 'Removendo…',
+      navidrome_scan: 'Aguardando o Navidrome reescanear…',
+      dedupe_check: 'Verificando as cópias…',
+      dedupe_relink: 'Movendo playlists, curtidas e monitoramentos…',
+      dedupe_remove: 'Removendo as outras cópias…',
+      merging: 'Juntando playlists…',
+    },
+    slskdTitle: 'Sobras do slskd',
+    slskdHint:
+      'Versões antigas deixavam cada arquivo do Soulseek na pasta do slskd depois de copiá-lo para a biblioteca. Só é oferecido para exclusão um arquivo cujo áudio seja idêntico a uma música da biblioteca.',
+    slskdLeftovers: 'Arquivos na pasta do slskd',
+    slskdNotChecked: 'Faça a verificação para contá-los.',
+    slskdInPlace:
+      'Os arquivos ficam na pasta do slskd, então ela faz parte da biblioteca. Nada a limpar.',
+    slskdFound: 'Fora da biblioteca: {files} · {size}',
+    slskdCheck: 'Pausar downloads e verificar',
+    slskdCheckTitle: 'Verificar sobras do slskd?',
+    slskdCheckBody:
+      'Os downloads são pausados e os em andamento terminam antes, para que nada seja gravado durante a comparação. Nada é excluído sem sua confirmação.',
+    queueHeld:
+      'Os downloads estão pausados enquanto você decide. Eles voltam sozinhos depois de uma hora.',
+    slskdKeepResume: 'Manter e retomar downloads',
+    status: {
+      verified: 'Idêntico na biblioteca',
+      different: 'Parecido, não idêntico',
+      unmatched: 'Não está na biblioteca',
+      unreadable: 'Ilegível',
+      recent: 'Alterado há pouco',
+      missing: 'Sumiu',
+    },
+    slskdVerifiedHint:
+      'Cada um tem áudio idêntico, bit a bit, ao arquivo da biblioteca indicado abaixo.',
+    showMore: 'Mostrar mais',
+    slskdDelete: 'Excluir cópias idênticas ({files} · {size})',
+    slskdDeleteTitle: 'Excluir as cópias idênticas?',
+    slskdDeleteBody:
+      'Arquivos a remover da pasta do slskd: {files} ({size}). Cada um é conferido de novo antes: sem alterações e com a cópia ainda na biblioteca. Os downloads voltam em seguida.',
+    slskdDeleteConfirm: 'Excluir',
+    slskdCleaned: 'Removidos: {files} · liberados: {size}',
+    slskdKeptChanged:
+      'Mantidos porque mudaram ou a cópia da biblioteca sumiu: {files}',
+    checkGone: 'Os arquivos saíram do disco',
+    checkQueueResumed: 'Downloads retomados',
+    checkNavidromeScan: 'O Navidrome reescaneou',
+    playlistsTitle: 'Playlists duplicadas',
+    playlistsHint:
+      'Dois arquivos M3U para uma playlist, por exemplo um deixado onde uma versão antiga gravava. Juntar mantém cada música uma vez, a capa e um só arquivo. Os originais são copiados antes.',
+    playlistsOk: 'Cada playlist tem um único M3U.',
+    groupReason: {
+      name: 'Mesmo nome',
+      songs: 'Mesmas músicas',
+      manual: 'Sua escolha',
+      assistant: 'Escolhido pelo assistente',
+    },
+    songsCount: 'Músicas: {count}',
+    hasCover: 'Tem capa',
+    keeps: 'Mantido',
+    ai: {
+      title: 'Assistente de IA',
+      hint: 'Deixe um assistente de IA como o Claude revisar com você o que o Doctor encontrou. Diga com palavras simples o que você quer: ele explica cada grupo e sugere o que fazer, e você decide.',
+      helper: 'Assistente de IA',
+      offHint:
+        'Desligado. Ligue quando quiser ajuda. Ele para sozinho após 2 horas sem uso e quando o Downtify reinicia.',
+      connected:
+        'Ligado · {client} está conectado · para após {minutes} min sem uso',
+      waitingForAi:
+        'Ligado · aguardando um assistente se conectar · para após {minutes} min sem uso',
+      start: 'Ligar assistente de IA',
+      stop: 'Parar',
+      on: 'Ligado',
+      waitingBadge: '{count} para revisar',
+      whoTitle: 'Quais apps de IA podem se conectar',
+      whoCode:
+        'Claude Code (no terminal ou no app de desktop do Claude) num computador que alcance este servidor, na sua rede de casa ou pelo Tailscale.',
+      whoDesktop:
+        'Claude Desktop, por meio de uma pequena ponte (precisa do Node.js nesse computador).',
+      whoWeb:
+        'Claude na web ou no celular: só se este servidor puder ser acessado pela internet via HTTPS (por exemplo com Tailscale Funnel ou Cloudflare Tunnel).',
+      whoChatgpt:
+        'ChatGPT: precisa do modo desenvolvedor (não está em todos os planos) e do mesmo acesso pela internet.',
+      scope:
+        'Ele atua em todas as seções do Doctor: playlists duplicadas, músicas duplicadas (inclusive remixes e outras versões que a verificação não agrupa), músicas baixadas de novo com um novo ID do Spotify, sobras do slskd e Navidrome. Ele olha e sugere; nada muda até uma sugestão ser aplicada.',
+      connectTitle: 'Conecte seu assistente',
+      clientCode: 'Claude Code',
+      clientDesktop: 'Claude Desktop',
+      clientOther: 'Outros apps',
+      codeHint:
+        'Rode isto uma vez num terminal, depois abra o Claude Code e cole a primeira mensagem abaixo.',
+      desktopHint:
+        'Adicione isto ao claude_desktop_config.json (Configurações › Desenvolvedor › Editar configuração), salve e reinicie o Claude Desktop.',
+      otherHint:
+        'Qualquer app que fale MCP por HTTP: passe este endereço e este cabeçalho.',
+      keyHint:
+        'A chave muda toda vez que você liga o assistente e para de funcionar quando você o desliga. Não compartilhe: enquanto o assistente estiver ligado, quem a tiver pode mudar suas playlists.',
+      copy: 'Copiar',
+      copied: 'Copiado',
+      copyFailed: 'Não foi possível copiar. Selecione o texto e copie à mão.',
+      firstTitle: 'Primeira mensagem para seu assistente',
+      firstHint:
+        'Cole isto para começar e depois diga o que quer com suas palavras.',
+      firstMessage:
+        'Use as ferramentas do downtify-doctor para me ajudar a organizar minha biblioteca do Downtify. Comece com get_overview (rode uma verificação se ela for antiga) e depois me diga com palavras simples o que o Doctor encontrou em cada seção. Vá uma seção por vez: para cada achado, explique o que tem nele, o que muda e o que você recomenda. Não aplique nada: faça sugestões para eu revisar no Downtify.',
+      canApply: 'Deixar o assistente aplicar o que você aprovar no chat',
+      canApplyHint:
+        'Desligado: você clica em Aplicar aqui. Ligado: depois que você disser sim no chat, o assistente pode aplicar essas sugestões sozinho. Desliga de novo sempre que o assistente é ligado.',
+      suggestionsTitle: 'Sugestões do assistente',
+      none: 'Nenhuma sugestão ainda.',
+      decisionMerge: 'Juntar',
+      decisionApart: 'Playlists diferentes',
+      why: 'Por quê:',
+      apply: 'Aplicar',
+      dismiss: 'Descartar',
+      applyAll: 'Aplicar todas ({count})',
+      clear: 'Limpar concluídas',
+      state: {
+        queued: 'Na fila',
+        waiting: 'Aguardando você',
+        applying: 'Aplicando…',
+        applied: 'Feito',
+        failed: 'Falhou',
+      },
+      decisionKeep: 'Manter uma cópia',
+      decisionSongsApart: 'Músicas diferentes',
+      decisionClean: 'Apagar sobras',
+      decisionNavidrome: 'Arrumar o Navidrome',
+      songsTrash:
+        'As outras cópias vão para a lixeira de músicas, onde podem ser restauradas por 30 dias. Antes, suas playlists, curtidas e acompanhamentos passam para a cópia mantida.',
+      songsForGood:
+        'A lixeira de músicas está desligada: as outras cópias são apagadas de vez. Antes, suas playlists, curtidas e acompanhamentos passam para a cópia mantida.',
+      slskdSummary:
+        '{count} arquivos · {size}, cada um com o mesmo áudio de um arquivo da biblioteca',
+      andMore: 'e mais {count}',
+      ndRemoved: 'Removida',
+      ndImport:
+        'Também liga “Deixar o Navidrome importar as playlists M3U”, para o Downtify parar de criar uma segunda cópia.',
+      lockedHint:
+        'Um reparo mudou esta seção. Rode a verificação de novo antes de aplicar estas.',
+      section: {
+        playlists: 'Playlists duplicadas',
+        songs: 'Músicas duplicadas',
+        slskd: 'Sobras do slskd',
+        navidrome: 'Navidrome',
+      },
+      ndKind: {
+        import: 'Importada de um M3U',
+        downtify: 'Cópia do Downtify',
+        other: 'Outra',
+      },
+    },
+    outOfDate: 'Desatualizado',
+    staleHint:
+      'Um reparo em outra seção pode ter mudado o que foi encontrado aqui. Verifique de novo antes de mudar algo aqui.',
+    checkAgain: 'Verificar de novo',
+    coverOf: 'Capa de {name}',
+    noCover: 'Sem capa',
+    decideMerge: 'Juntar',
+    decideApart: 'Playlists diferentes',
+    decideHint: 'Escolha para cada grupo e depois aplique tudo de uma vez.',
+    kindLabel: 'Mostrar',
+    kindAll: 'Todos',
+    applyCounts: '{merge} para juntar · {apart} separados',
+    applyChanges: 'Aplicar mudanças',
+    clearChoices: 'Limpar escolhas',
+    applyTitle: 'Aplicar estas mudanças?',
+    applyBody:
+      'Juntar {merge} grupos e manter {apart} separados. Os M3U originais são copiados antes, e o Navidrome é escaneado uma única vez no final.',
+    appliedMerged: '{count} grupos juntados.',
+    appliedApart:
+      '{count} grupos ficam separados e não serão listados de novo.',
+    appliedFailed: 'Não foi possível juntar: {names}',
+    playlistsKeptApart:
+      '{count} grupos que você marcou como playlists diferentes não são listados',
+    folder: {
+      title: 'O que há na pasta do slskd',
+      total: '{files} arquivos · {size}',
+      files: '{count} arquivos',
+      library: 'Músicas da biblioteca',
+      libraryHint:
+        'O que a página de armazenamento conta como músicas do slskd.',
+      leftover: 'Sobras',
+      leftoverHint:
+        'Cópias que a verificação do slskd acima compara com a biblioteca.',
+      unlisted_audio: 'Áudio que o Downtify não conhece',
+      unlisted_audioHint:
+        'Nunca importado, ou mantido após uma importação que falhou. Não está na biblioteca e não é contado em nenhum outro lugar.',
+      other: 'Outros arquivos',
+      otherHint: 'Capas, letras e tudo o que não é música.',
+      otherKinds: 'Outros arquivos por tipo:',
+      unlisted_audioList:
+        'Maiores arquivos de áudio que o Downtify não conhece',
+      otherList: 'Maiores outros arquivos',
+      units:
+        'Os tamanhos contam 1 GB como 1024³ bytes; alguns gerenciadores de arquivos contam 1000³, então a mesma pasta pode parecer maior lá.',
+    },
+    badge: {
+      notChecked: 'Não verificado',
+      allGood: 'Tudo certo',
+      toDelete: '{count} para apagar',
+      leftovers: 'Sobram {size}',
+      off: 'Desligado',
+      unreachable: 'Inacessível',
+      toFix: '{count} para corrigir',
+      toMerge: '{count} para juntar',
+      toReview: '{count} para revisar',
+      songsFound: '{count} músicas',
+    },
+    mergePlan:
+      'Resultado: {songs} músicas. Elas têm {overlap}% das músicas em comum.',
+    mergeUnsafe:
+      'Só {overlap}% das músicas coincidem; podem ser playlists diferentes. Não serão juntadas.',
+    merge: 'Juntar',
+    mergeTitle: 'Juntar estas playlists?',
+    mergeBody:
+      '{keeper} ficará com as {songs} músicas e a capa; os outros arquivos são removidos após um backup.',
+    merged: '{path} agora tem {songs} músicas.',
+    checkOthersGone: 'Os outros M3U foram removidos',
+    checkCover: 'A capa está ao lado',
+    checkNavidromeOne:
+      'O Navidrome lista esta playlist uma vez (encontradas: {count})',
+    backupAt: 'Backup: {path}',
+    manualTitle: 'Escolher playlists',
+    manualHint:
+      'Escolha dois ou mais M3U que deveriam ser uma playlist só. Só são juntados se a maioria das músicas coincidir.',
+    manualFilter: 'Filtrar playlists',
+    manualCompare: 'Comparar',
+    navidromeHint:
+      'O que o Navidrome, e todo app ligado a ele, realmente mostra.',
+    navidromeOff: 'O Navidrome não está configurado.',
+    navidromeDown: 'O Navidrome não respondeu.',
+    navidromeNoAdmin:
+      'Adicione um login de administrador em Configurações → Navidrome para que o Doutor veja as playlists importadas e seus arquivos.',
+    navidromeSummary: 'Playlists',
+    navidromeCounts:
+      'Duplicadas: {duplicates} · M3U sumiu: {orphans} · Faltam músicas: {incomplete}',
+    navidromeFix: 'Corrigir',
+    navidromeFixTitle: 'Corrigir playlists do Navidrome?',
+    navidromeFixBody:
+      'As playlists marcadas como “será removida” são excluídas ({count}) e o Navidrome reescaneia.',
+    navidromeFixImport:
+      'O Downtify também deixa de criar a própria cópia das playlists que o Navidrome importa.',
+    navidromeSuggestImport:
+      'O Navidrome importa os M3U do Downtify (com capas) e o Downtify também cria as mesmas playlists pela API, então cada uma aparece duas vezes.',
+    reason: {
+      m3u_and_api: 'M3U importado e cópia do Downtify',
+      imports: 'Importada duas vezes',
+      api: 'Criada duas vezes',
+      name: 'Mesmo nome',
+      orphan: 'O M3U sumiu',
+    },
+    kind: {
+      import: 'Importada de M3U',
+      downtify: 'Criada pelo Downtify',
+      other: 'Outra',
+    },
+    willRemove: 'será removida',
+    wouldLoseSongs: 'mantida: tem músicas que a importada não tem',
+    incomplete: 'O Navidrome mostra {songs} das {m3u} músicas do M3U.',
+    incompleteOutside:
+      'Músicas fora da pasta de músicas do Navidrome: {count}.',
+    navidromeSongDupes: 'Músicas duplicadas no Navidrome',
+    songDupesCounts:
+      'Músicas listadas mais de uma vez: {groups} · cópias extras: {extra} · numa pasta slskd: {slskd}',
+    ndRemoved: 'Playlists removidas: {count}',
+    ndRemaining: 'Restam: duplicadas {duplicates}, M3U sumiu {orphans}',
+    duplicatesTitle: 'Músicas duplicadas',
+    duplicatesHint:
+      'Arquivos da biblioteca com a mesma música. Ouça cada cópia e fique com a melhor: as playlists, curtidas e monitoramentos das outras passam para ela, então nada some nem é baixado de novo. Cópias que são mesmo versões diferentes podem ser todas mantidas.',
+    duplicatesExact: 'Mesmo arquivo',
+    duplicatesLikely: 'Provavelmente a mesma música',
+    duplicatesCounts: 'Músicas: {groups} · arquivos extras: {files} · {size}',
+    dupeKeep: 'Manter esta cópia',
+    dupeIn: 'Em {playlists}',
+    dupeInNone: 'Em nenhuma playlist',
+    dupeTags: 'Tags: {title} · {album}',
+    dupeMerge: 'Manter a cópia escolhida',
+    dupeKeepAll: 'Manter todas, são diferentes',
+    dupeMergeTitle: 'Manter só esta cópia?',
+    dupeMergeBody:
+      '{keep} fica. As outras cópias ({count}) são removidas {where}. Toda playlist, curtida e monitoramento que as usava agora usa a que você mantém, então nada é baixado de novo.',
+    dupeToTrash: 'para a lixeira de música, por 30 dias',
+    dupeForGood: 'de vez',
+    dupeMergeConfirm: 'Manter e remover as outras',
+    dupeMerged: '{keep} mantida · cópias removidas: {count}',
+    dupeMergedPlaylists: 'Playlists atualizadas: {playlists}',
+    dupeCheckClean: 'Nada mais aponta para as cópias removidas',
+    dupeLeftovers:
+      'Algo ainda aponta para uma cópia removida ({where}). Faça a verificação de novo.',
+    dupeFailed: 'Não removidas: {files}',
+    dupeKeptApart: 'Mantidas como músicas diferentes: {count}',
+    dupeListAgain: 'Mostrar de novo',
+    dupeKeptAllDone:
+      'Todas mantidas. Elas só voltam à lista se aparecer outra cópia.',
+    relinkedTitle: 'Baixada de novo com outro ID do Spotify',
+    relinkedHint:
+      'Às vezes o Spotify troca uma faixa da playlist pela mesma música com outro ID. Uma playlist monitorada então baixa de novo.',
+    relinkedLabel: 'Mesma música, vários IDs',
+    relinkedCounts: 'Músicas: {songs} · arquivos extras: {extra}',
+    error: {
+      ai_not_running: 'O assistente de IA está desligado. Ligue-o primeiro.',
+      doctor_busy: 'O Doutor já está trabalhando.',
+      rescan_first:
+        'Um reparo em outro lugar mudou esta seção. Verifique-a de novo primeiro.',
+      m3u_twice:
+        'Uma playlist está em dois dos grupos para juntar. Rode a verificação de novo.',
+      doctor_failed: 'O Doutor parou com um erro. Veja o log do servidor.',
+      queue_busy:
+        'Os downloads em andamento não terminaram a tempo. Tente mais tarde.',
+      scan_first: 'Verifique as sobras de novo primeiro.',
+      m3u_not_found: 'Esse M3U sumiu. Faça a verificação de novo.',
+      m3u_manual: 'Playlists criadas na Biblioteca não são juntadas.',
+      need_two: 'Escolha pelo menos duas playlists.',
+      playlists_differ:
+        'Poucas músicas coincidem; parecem playlists diferentes.',
+      not_flagged: 'Faça a verificação de novo primeiro.',
+      dedupe_rescan: 'A lista está desatualizada. Faça a verificação de novo.',
+      dedupe_missing: 'Um dos arquivos sumiu. Faça a verificação de novo.',
+      dedupe_invalid: 'Escolha uma cópia para manter.',
+      dedupe_trash:
+        'A lixeira de música não pode receber uma das cópias (a pasta dela não está coberta, ou ela está tocando). Nada foi alterado.',
+      dedupe_replacement_pending:
+        'Substituir áudio ainda está trabalhando em um destes arquivos.',
+      doctor_not_ready:
+        'O Downtify ainda está iniciando. Tente de novo em instantes.',
+      navidrome_off: 'O Navidrome não está configurado.',
+    },
   },
 }
